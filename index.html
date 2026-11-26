@@ -1,0 +1,1759 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Sihirli Ada — Yaratık Yetiştirme</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22sky%22%20cx%3D%2250%25%22%20cy%3D%2235%25%22%20r%3D%2270%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23bfe9ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%236aa8ff%22%2F%3E%3C%2FradialGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grass%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238ee66f%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234fbf5a%22%2F%3E%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22dirt%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23c58a55%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238c5a3c%22%2F%3E%3C%2FlinearGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22body%22%20cx%3D%2240%25%22%20cy%3D%2235%25%22%20r%3D%2270%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffd3ec%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ff6fae%22%2F%3E%3C%2FradialGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%22240%22%20height%3D%22240%22%20rx%3D%2260%22%20fill%3D%22url(%23sky)%22%2F%3E%0A%20%20%3Cg%20fill%3D%22%23fff%22%20opacity%3D%22.95%22%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2258%22%20cy%3D%2262%22%20r%3D%2216%22%2F%3E%3Ccircle%20cx%3D%2278%22%20cy%3D%2256%22%20r%3D%2220%22%2F%3E%3Ccircle%20cx%3D%2298%22%20cy%3D%2264%22%20r%3D%2214%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22186%22%20cy%3D%2284%22%20r%3D%2212%22%2F%3E%3Ccircle%20cx%3D%22202%22%20cy%3D%2278%22%20r%3D%2215%22%2F%3E%3Ccircle%20cx%3D%22218%22%20cy%3D%2286%22%20r%3D%2210%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Cpath%20d%3D%22M52%20158%20L204%20158%20L170%20214%20L150%20204%20L128%20236%20L104%20206%20L86%20216%20Z%22%20fill%3D%22url(%23dirt)%22%2F%3E%0A%20%20%3Cellipse%20cx%3D%22128%22%20cy%3D%22156%22%20rx%3D%2280%22%20ry%3D%2224%22%20fill%3D%22url(%23grass)%22%2F%3E%0A%20%20%3Cellipse%20cx%3D%22128%22%20cy%3D%22150%22%20rx%3D%2274%22%20ry%3D%2218%22%20fill%3D%22%23a8f08a%22%20opacity%3D%22.55%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M60%20150%20l8%20-34%20l8%2034%20z%20M54%20152%20l14%20-22%20l14%2022%20z%22%20fill%3D%22%232fa65a%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M182%20150%20l7%20-28%20l7%2028%20z%22%20fill%3D%22%233fbf6a%22%2F%3E%0A%20%20%3Cellipse%20cx%3D%22128%22%20cy%3D%22150%22%20rx%3D%2240%22%20ry%3D%228%22%20fill%3D%22%23000%22%20opacity%3D%22.12%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M90%20146%20C88%20104%20104%2086%20128%2086%20C152%2086%20168%20104%20166%20146%20Z%22%20fill%3D%22url(%23body)%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M120%2088%20l8%20-22%20l8%2022%20z%22%20fill%3D%22%23ffd23f%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22128%22%20cy%3D%2262%22%20r%3D%227%22%20fill%3D%22%23fff06e%22%2F%3E%0A%20%20%3Cellipse%20cx%3D%22113%22%20cy%3D%22116%22%20rx%3D%229%22%20ry%3D%2211%22%20fill%3D%22%23fff%22%2F%3E%3Cellipse%20cx%3D%22143%22%20cy%3D%22116%22%20rx%3D%229%22%20ry%3D%2211%22%20fill%3D%22%23fff%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22115%22%20cy%3D%22119%22%20r%3D%226%22%20fill%3D%22%232a1f3d%22%2F%3E%3Ccircle%20cx%3D%22145%22%20cy%3D%22119%22%20r%3D%226%22%20fill%3D%22%232a1f3d%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22117%22%20cy%3D%22116%22%20r%3D%222%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22147%22%20cy%3D%22116%22%20r%3D%222%22%20fill%3D%22%23fff%22%2F%3E%0A%20%20%3Cellipse%20cx%3D%22102%22%20cy%3D%22131%22%20rx%3D%226%22%20ry%3D%223.5%22%20fill%3D%22%23ff4f8f%22%20opacity%3D%22.6%22%2F%3E%3Cellipse%20cx%3D%22154%22%20cy%3D%22131%22%20rx%3D%226%22%20ry%3D%223.5%22%20fill%3D%22%23ff4f8f%22%20opacity%3D%22.6%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M121%20132%20q7%207%2014%200%22%20stroke%3D%22%232a1f3d%22%20stroke-width%3D%223.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3Cg%20fill%3D%22%23ffd23f%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M200%20120%20l4%2010%20l10%204%20l-10%204%20l-4%2010%20l-4%20-10%20l-10%20-4%20l10%20-4%20z%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M46%20104%20l3%207%20l7%203%20l-7%203%20l-3%207%20l-3%20-7%20l-7%20-3%20l7%20-3%20z%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Cellipse%20cx%3D%22190%22%20cy%3D%22150%22%20rx%3D%229%22%20ry%3D%2212%22%20fill%3D%22%234fc3f7%22%2F%3E%3Ccircle%20cx%3D%22187%22%20cy%3D%22146%22%20r%3D%222.4%22%20fill%3D%22%23fff%22%2F%3E%0A%3C%2Fsvg%3E">
+<style>
+  :root { --ink:#3b2a5a; --pill:rgba(255,255,255,.92); --gold:#ffb703; --green:#52c46b; --pink:#ff7eb6; --blue:#4fa8ff; --purple:#9b6bff; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin:0; height:100%; overflow:hidden; font-family: "Trebuchet MS", "Segoe UI Rounded", system-ui, sans-serif; color:var(--ink); background:#9fd8ff; user-select:none; }
+  #scene { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; }
+  html, body { overscroll-behavior:none; -webkit-touch-callout:none; }
+  #labels { position:fixed; inset:0; pointer-events:none; }
+  .tag { position:absolute; transform:translate(-50%,-100%); pointer-events:auto; cursor:pointer; background:var(--pill); border-radius:18px; padding:6px 12px; font-weight:800; font-size:16px; white-space:nowrap; box-shadow:0 4px 0 rgba(59,42,90,.25); border:3px solid #fff; transition: transform .1s; }
+  .tag:hover { transform:translate(-50%,-100%) scale(1.08); }
+  .tag.ready { background:#fff3b0; border-color:#ffd23f; animation: bob 0.8s ease-in-out infinite; }
+  .tag.buy { background:rgba(255,255,255,.7); border-style:dashed; border-color:var(--green); }
+  .tag.idle { background:#d9ffe0; border-color:var(--green); }
+  .tag.blocked { background:#ffd6d6; border-color:#ff6b6b; }
+  .bar { width:70px; height:10px; background:#e8def7; border-radius:6px; overflow:hidden; margin-top:3px; }
+  .bar > i { display:block; height:100%; background:linear-gradient(90deg,#7ee081,#36b37e); }
+  @keyframes bob { 0%,100% { margin-top:0 } 50% { margin-top:-6px } }
+
+  .hud { position:fixed; top:calc(14px + env(safe-area-inset-top)); display:flex; gap:10px; z-index:5; }
+  .hud.left { left:14px; } .hud.right { right:14px; }
+  .pill { background:var(--pill); border-radius:999px; padding:8px 18px; font-size:22px; font-weight:900; box-shadow:0 5px 0 rgba(59,42,90,.2); border:3px solid #fff; display:flex; align-items:center; gap:8px; }
+  .pill small { font-size:15px; color:#2e9c4f; font-weight:800; }
+  #hint { position:fixed; top:78px; left:50%; transform:translateX(-50%); background:#fff; padding:10px 20px; border-radius:20px; font-size:18px; font-weight:800; box-shadow:0 5px 0 rgba(59,42,90,.2); z-index:5; max-width:90vw; text-align:center; }
+
+  #bottom { position:fixed; bottom:calc(16px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); display:flex; gap:14px; z-index:5; }
+  .big { border:none; cursor:pointer; font-family:inherit; font-size:20px; font-weight:900; color:#fff; padding:16px 24px; border-radius:22px; min-width:150px; box-shadow:0 7px 0 rgba(0,0,0,.22); transition: transform .08s; display:flex; flex-direction:column; align-items:center; gap:2px; }
+  .big .ico { font-size:32px; line-height:1; }
+  .big:active { transform: translateY(4px); box-shadow:0 3px 0 rgba(0,0,0,.22); }
+  .b-egg { background:var(--pink); } .b-shop { background:var(--green); } .b-book { background:var(--purple); }
+  .badge { background:#ff3d71; color:#fff; border-radius:999px; padding:0 8px; font-size:15px; margin-left:4px; }
+
+  .modal-bg { position:fixed; inset:0; background:rgba(40,20,70,.45); display:none; align-items:center; justify-content:center; z-index:20; }
+  .modal-bg.open { display:flex; }
+  .modal { background:#fff8ff; border-radius:28px; padding:22px; width:min(720px,94vw); max-height:86vh; overflow:auto; box-shadow:0 10px 0 rgba(59,42,90,.25); border:5px solid #fff; position:relative; }
+  .modal h2 { margin:0 0 14px; font-size:28px; text-align:center; }
+  .close { position:absolute; top:12px; right:12px; width:48px; height:48px; border-radius:50%; border:none; background:#ff6b8b; color:#fff; font-size:26px; font-weight:900; cursor:pointer; box-shadow:0 4px 0 rgba(0,0,0,.2); }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:14px; }
+  .card { background:#fff; border-radius:20px; padding:14px; text-align:center; border:4px solid #efe4ff; display:flex; flex-direction:column; gap:6px; align-items:center; }
+  .card .em { font-size:46px; line-height:1.1; }
+  .card .t { font-weight:900; font-size:18px; }
+  .card .d { font-size:14px; color:#6b5a8a; }
+  .act { border:none; cursor:pointer; font-family:inherit; font-weight:900; font-size:18px; padding:12px 16px; border-radius:16px; color:#fff; background:var(--green); box-shadow:0 5px 0 rgba(0,0,0,.18); width:100%; }
+  .act.alt { background:#ffa94d; } .act.red { background:#ff6b6b; }
+  .act:disabled { background:#cfc6dc; cursor:not-allowed; box-shadow:none; }
+  .locked { opacity:.55; }
+  .blob { width:74px; height:74px; border-radius:50% 50% 46% 46%; display:flex; align-items:center; justify-content:center; font-size:34px; box-shadow: inset -6px -8px 0 rgba(0,0,0,.12); position:relative; }
+  .blob.unknown { background:#ddd3ea !important; color:#a597bd; font-weight:900; }
+  .r-common { color:#6b8a6b; } .r-rare { color:#2f7dff; } .r-legendary { color:#e29400; }
+  .empty { text-align:center; font-size:18px; padding:20px; color:#7d6b9c; }
+
+  #toasts { position:fixed; top:130px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; gap:8px; align-items:center; z-index:30; pointer-events:none; }
+  .toast { background:#fff; padding:12px 22px; border-radius:20px; font-size:20px; font-weight:900; box-shadow:0 6px 0 rgba(59,42,90,.25); animation: pop .35s ease-out, fade .5s 2.6s forwards; }
+  .toast.legendary { background:linear-gradient(90deg,#ffe066,#ffb703); font-size:24px; }
+  .toast.rare { background:#d6e8ff; }
+  @keyframes pop { from { transform:scale(.4); opacity:0 } to { transform:scale(1); opacity:1 } }
+  @keyframes fade { to { opacity:0; transform:translateY(-14px) } }
+  .coin { position:absolute; font-weight:900; font-size:18px; color:#e29400; text-shadow:0 2px 0 #fff; pointer-events:none; animation: rise 1.2s ease-out forwards; transform:translate(-50%,-100%); }
+  @keyframes rise { to { margin-top:-50px; opacity:0 } }
+  #loading { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:900; background:#9fd8ff; z-index:50; }
+  /* --- sade etiketler --- */
+  .tag.mini { font-size:15px; padding:2px 9px; border-width:2px; border-radius:14px; box-shadow:0 3px 0 rgba(59,42,90,.2); }
+  .tag.bare { background:transparent; border:none; box-shadow:none; padding:0; }
+  .tag.bare .bar { width:46px; height:8px; border:2px solid #fff; box-shadow:0 2px 0 rgba(59,42,90,.25); }
+  .tag.star { font-size:30px; background:none; border:none; box-shadow:none; padding:0; animation: twinkle .6s ease-in-out infinite alternate; }
+  @keyframes twinkle { from { filter:drop-shadow(0 0 4px #fff6a0); } to { filter:drop-shadow(0 0 14px #ffd23f); transform:translate(-50%,-100%) scale(1.15); } }
+  .heart { position:absolute; font-size:22px; pointer-events:none; animation: heartUp 1s ease-out forwards; transform:translate(-50%,-100%); }
+  @keyframes heartUp { to { margin-top:-60px; opacity:0; transform:translate(-50%,-100%) scale(1.6); } }
+
+  /* --- ses düğmeleri --- */
+  .round { width:52px; height:52px; border-radius:50%; border:3px solid #fff; background:var(--pill); font-size:24px; cursor:pointer; box-shadow:0 5px 0 rgba(59,42,90,.2); }
+  .round.off { opacity:.45; }
+  .b-quest { background:#ffa94d; }
+
+  /* --- görevler --- */
+  .quest { display:flex; align-items:center; gap:12px; background:#fff; border-radius:18px; padding:12px 14px; border:4px solid #efe4ff; margin-bottom:10px; }
+  .quest .qe { font-size:36px; }
+  .quest .qt { flex:1; font-weight:900; font-size:18px; }
+  .quest .qbar { height:12px; background:#eee5fb; border-radius:8px; overflow:hidden; margin-top:6px; }
+  .quest .qbar i { display:block; height:100%; background:linear-gradient(90deg,#ffd23f,#ffa94d); }
+  .quest .act { width:auto; min-width:120px; }
+  .quest.done { border-color:#ffd23f; background:#fffbe6; animation: glow 1s ease-in-out infinite alternate; }
+  @keyframes glow { to { box-shadow:0 0 18px #ffd23f; } }
+
+  /* --- yeni yaratık tanıtımı --- */
+  #reveal { z-index:40; }
+  .reveal-card { background:#fff8ff; border-radius:32px; padding:28px 34px; text-align:center; border:6px solid #fff; animation: pop .45s cubic-bezier(.2,1.6,.4,1); position:relative; min-width:280px; }
+  .reveal-card .rays { position:absolute; inset:-60px; z-index:-1; background:conic-gradient(from 0deg, transparent 0 10deg, rgba(255,210,63,.55) 10deg 20deg, transparent 20deg 40deg, rgba(255,210,63,.55) 40deg 50deg, transparent 50deg 70deg, rgba(255,210,63,.55) 70deg 80deg, transparent 80deg); border-radius:50%; animation: spin 6s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .reveal-card .new { display:inline-block; background:#ff3d71; color:#fff; font-weight:900; padding:4px 14px; border-radius:999px; font-size:18px; animation: bob .6s infinite; }
+  .reveal-card .bigblob { width:140px; height:140px; margin:14px auto; font-size:64px; }
+  .reveal-card h3 { margin:6px 0; font-size:30px; }
+  .reveal-card .rr { font-size:20px; font-weight:900; }
+  .reveal-card.legendary { border-color:#ffd23f; box-shadow:0 0 40px #ffd23f; }
+  .reveal-card.rare { border-color:#8fb8ff; box-shadow:0 0 30px #8fb8ff; }
+
+  /* --- başlangıç ekranı --- */
+  #start { position:fixed; inset:0; z-index:60; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; background: radial-gradient(circle at 50% 30%, #c9f0ff, #7ec8ff 60%, #b99bff); overflow:hidden; }
+  #start .logo { width:min(240px,50vw); filter:drop-shadow(0 10px 0 rgba(59,42,90,.25)); animation: float 3s ease-in-out infinite; }
+  @keyframes float { 50% { transform:translateY(-12px) rotate(-2deg); } }
+  #start h1 { margin:0; font-size:clamp(44px,9vw,84px); color:#fff; letter-spacing:2px; text-shadow:0 6px 0 #9b6bff, 0 10px 0 rgba(59,42,90,.3); font-weight:900; }
+  #start p { margin:0; font-size:20px; font-weight:800; color:#3b2a5a; background:rgba(255,255,255,.7); padding:6px 16px; border-radius:999px; }
+  #playBtn { font-size:34px; padding:18px 60px; border-radius:30px; border:none; color:#fff; font-family:inherit; font-weight:900; cursor:pointer; background:linear-gradient(#7ee081,#36b37e); box-shadow:0 9px 0 #23845a; animation: pulse 1.2s ease-in-out infinite; margin-top:10px; }
+  #playBtn:active { transform:translateY(5px); box-shadow:0 4px 0 #23845a; }
+  @keyframes pulse { 50% { transform:scale(1.07); } }
+  .floaty { position:absolute; font-size:42px; animation: drift linear infinite; opacity:.85; }
+  @keyframes drift { from { transform:translateY(110vh) rotate(0); } to { transform:translateY(-20vh) rotate(360deg); } }
+
+  .modal.small { width:min(440px,92vw); text-align:center; }
+  .popup-em { font-size:72px; }
+  .popup-t { font-size:26px; font-weight:900; margin:6px 0; }
+  .popup-d { font-size:18px; color:#6b5a8a; margin-bottom:14px; }
+  .streak { display:flex; justify-content:center; gap:6px; margin:10px 0 16px; }
+  .streak span { width:40px; height:40px; border-radius:12px; background:#eee5fb; display:flex; align-items:center; justify-content:center; font-weight:900; }
+  .streak span.on { background:#ffd23f; }
+  @media (max-width:640px) {
+    .pill { font-size:17px; padding:5px 12px; border-width:2px; }
+    .pill small { font-size:13px; }
+    .round { width:40px; height:40px; font-size:19px; border-width:2px; }
+    .hud { gap:6px; }
+    .hud.left { left:10px; }
+    .hud.right { right:10px; top:calc(62px + env(safe-area-inset-top)); }
+    #hint { top:calc(112px + env(safe-area-inset-top)); font-size:15px; padding:8px 14px; max-width:86vw; }
+    #toasts { top:calc(170px + env(safe-area-inset-top)); width:92vw; }
+    .toast { font-size:16px; padding:10px 16px; text-align:center; }
+    .toast.legendary { font-size:18px; }
+    #bottom { left:8px; right:8px; transform:none; gap:6px; }
+    .big { flex:1; min-width:0; padding:9px 2px; font-size:12px; border-radius:16px; position:relative; }
+    .big .ico { font-size:26px; }
+    .big .badge { position:absolute; top:-6px; right:-2px; margin:0; font-size:13px; }
+    .modal { padding:16px 12px; border-radius:22px; }
+    .modal h2 { font-size:22px; padding:0 44px; }
+    .cards { grid-template-columns:1fr 1fr; gap:8px; }
+    .card { padding:10px 6px; border-radius:16px; }
+    .card .em { font-size:34px; } .card .t { font-size:15px; } .card .d { font-size:12px; }
+    .act { font-size:15px; padding:10px 8px; }
+    .blob { width:56px; height:56px; font-size:26px; }
+    .quest { padding:10px; gap:8px; } .quest .qe { font-size:28px; } .quest .qt { font-size:15px; }
+    .quest .act { min-width:84px; }
+    .tag { font-size:14px; }
+  }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="theme-color" content="#7ec8ff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sihirli Ada">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('./sw.js');</script>
+</head>
+<body>
+<div id="loading">🏝️ Ada yükleniyor…</div>
+<div id="start">
+  <div class="floaty" style="left:8%;animation-duration:14s">🔥</div>
+  <div class="floaty" style="left:24%;animation-duration:18s;animation-delay:-6s">💧</div>
+  <div class="floaty" style="left:72%;animation-duration:16s;animation-delay:-3s">🍬</div>
+  <div class="floaty" style="left:88%;animation-duration:20s;animation-delay:-10s">⭐</div>
+  <div class="floaty" style="left:50%;animation-duration:22s;animation-delay:-14s">🥚</div>
+  <img class="logo" alt="Sihirli Ada" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22sky%22%20cx%3D%2250%25%22%20cy%3D%2235%25%22%20r%3D%2270%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23bfe9ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%236aa8ff%22%2F%3E%3C%2FradialGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22grass%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238ee66f%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234fbf5a%22%2F%3E%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22dirt%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23c58a55%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238c5a3c%22%2F%3E%3C%2FlinearGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22body%22%20cx%3D%2240%25%22%20cy%3D%2235%25%22%20r%3D%2270%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffd3ec%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ff6fae%22%2F%3E%3C%2FradialGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%22240%22%20height%3D%22240%22%20rx%3D%2260%22%20fill%3D%22url(%23sky)%22%2F%3E%0A%20%20%3Cg%20fill%3D%22%23fff%22%20opacity%3D%22.95%22%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2258%22%20cy%3D%2262%22%20r%3D%2216%22%2F%3E%3Ccircle%20cx%3D%2278%22%20cy%3D%2256%22%20r%3D%2220%22%2F%3E%3Ccircle%20cx%3D%2298%22%20cy%3D%2264%22%20r%3D%2214%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22186%22%20cy%3D%2284%22%20r%3D%2212%22%2F%3E%3Ccircle%20cx%3D%22202%22%20cy%3D%2278%22%20r%3D%2215%22%2F%3E%3Ccircle%20cx%3D%22218%22%20cy%3D%2286%22%20r%3D%2210%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Cpath%20d%3D%22M52%20158%20L204%20158%20L170%20214%20L150%20204%20L128%20236%20L104%20206%20L86%20216%20Z%22%20fill%3D%22url(%23dirt)%22%2F%3E%0A%20%20%3Cellipse%20cx%3D%22128%22%20cy%3D%22156%22%20rx%3D%2280%22%20ry%3D%2224%22%20fill%3D%22url(%23grass)%22%2F%3E%0A%20%20%3Cellipse%20cx%3D%22128%22%20cy%3D%22150%22%20rx%3D%2274%22%20ry%3D%2218%22%20fill%3D%22%23a8f08a%22%20opacity%3D%22.55%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M60%20150%20l8%20-34%20l8%2034%20z%20M54%20152%20l14%20-22%20l14%2022%20z%22%20fill%3D%22%232fa65a%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M182%20150%20l7%20-28%20l7%2028%20z%22%20fill%3D%22%233fbf6a%22%2F%3E%0A%20%20%3Cellipse%20cx%3D%22128%22%20cy%3D%22150%22%20rx%3D%2240%22%20ry%3D%228%22%20fill%3D%22%23000%22%20opacity%3D%22.12%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M90%20146%20C88%20104%20104%2086%20128%2086%20C152%2086%20168%20104%20166%20146%20Z%22%20fill%3D%22url(%23body)%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M120%2088%20l8%20-22%20l8%2022%20z%22%20fill%3D%22%23ffd23f%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22128%22%20cy%3D%2262%22%20r%3D%227%22%20fill%3D%22%23fff06e%22%2F%3E%0A%20%20%3Cellipse%20cx%3D%22113%22%20cy%3D%22116%22%20rx%3D%229%22%20ry%3D%2211%22%20fill%3D%22%23fff%22%2F%3E%3Cellipse%20cx%3D%22143%22%20cy%3D%22116%22%20rx%3D%229%22%20ry%3D%2211%22%20fill%3D%22%23fff%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22115%22%20cy%3D%22119%22%20r%3D%226%22%20fill%3D%22%232a1f3d%22%2F%3E%3Ccircle%20cx%3D%22145%22%20cy%3D%22119%22%20r%3D%226%22%20fill%3D%22%232a1f3d%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22117%22%20cy%3D%22116%22%20r%3D%222%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22147%22%20cy%3D%22116%22%20r%3D%222%22%20fill%3D%22%23fff%22%2F%3E%0A%20%20%3Cellipse%20cx%3D%22102%22%20cy%3D%22131%22%20rx%3D%226%22%20ry%3D%223.5%22%20fill%3D%22%23ff4f8f%22%20opacity%3D%22.6%22%2F%3E%3Cellipse%20cx%3D%22154%22%20cy%3D%22131%22%20rx%3D%226%22%20ry%3D%223.5%22%20fill%3D%22%23ff4f8f%22%20opacity%3D%22.6%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M121%20132%20q7%207%2014%200%22%20stroke%3D%22%232a1f3d%22%20stroke-width%3D%223.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3Cg%20fill%3D%22%23ffd23f%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M200%20120%20l4%2010%20l10%204%20l-10%204%20l-4%2010%20l-4%20-10%20l-10%20-4%20l10%20-4%20z%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M46%20104%20l3%207%20l7%203%20l-7%203%20l-3%207%20l-3%20-7%20l-7%20-3%20l7%20-3%20z%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Cellipse%20cx%3D%22190%22%20cy%3D%22150%22%20rx%3D%229%22%20ry%3D%2212%22%20fill%3D%22%234fc3f7%22%2F%3E%3Ccircle%20cx%3D%22187%22%20cy%3D%22146%22%20r%3D%222.4%22%20fill%3D%22%23fff%22%2F%3E%0A%3C%2Fsvg%3E">
+  <h1>Sihirli Ada</h1>
+  <p>Tohum ek · Yumurta çatlat · Yaratık topla!</p>
+  <button id="playBtn">▶ OYNA</button>
+</div>
+<canvas id="scene"></canvas>
+<div id="labels"></div>
+
+<div class="hud left">
+  <div class="pill">🪙 <span id="gold">0</span> <small id="ips">+0/sn</small></div>
+</div>
+<div class="hud right">
+  <div class="pill" title="Ada seviyesi">🏝️ Sv.<span id="lvl">0</span></div>
+  <div class="pill" title="Yaratıklar / kapasite">🐾 <span id="ccount">0/6</span></div>
+  <button class="round" id="musicBtn" title="Müzik">🎵</button>
+  <button class="round" id="sfxBtn" title="Ses efektleri">🔊</button>
+</div>
+<div id="hint"></div>
+
+<div id="bottom">
+  <button class="big b-egg" data-open="eggs"><span class="ico">🥚</span>Yumurtalar<span class="badge" id="eggBadge">0</span></button>
+  <button class="big b-shop" data-open="shop"><span class="ico">🛒</span>Market</button>
+  <button class="big b-quest" data-open="quests"><span class="ico">📜</span>Görevler<span class="badge" id="questBadge">0</span></button>
+  <button class="big b-book" data-open="book"><span class="ico">📖</span>Koleksiyon <span id="bookCount">0/9</span></button>
+</div>
+
+<div class="modal-bg" id="m-seeds"><div class="modal"><button class="close">✕</button><h2>🌱 Hangi tohumu ekelim?</h2><div class="cards" id="seedCards"></div></div></div>
+<div class="modal-bg" id="m-eggs"><div class="modal"><button class="close">✕</button><h2>🥚 Yumurtalarım</h2><div class="cards" id="eggCards"></div></div></div>
+<div class="modal-bg" id="m-shop"><div class="modal"><button class="close">✕</button><h2>🛒 Sihirli Market</h2><div class="cards" id="shopCards"></div></div></div>
+<div class="modal-bg" id="m-book"><div class="modal"><button class="close">✕</button><h2>📖 Yaratık Koleksiyonu</h2><div class="cards" id="bookCards"></div></div></div>
+<div class="modal-bg" id="m-quests"><div class="modal"><button class="close">✕</button><h2>📜 Görevler</h2><div id="questCards"></div></div></div>
+<div class="modal-bg" id="m-popup"><div class="modal small"><div id="popupBody"></div></div></div>
+<div class="modal-bg" id="reveal"><div class="reveal-card" id="revealCard"></div></div>
+<div id="toasts"></div>
+
+<script type="module">
+// Sihirli Ada — oyun mantığı ve ekonomi (DOM'dan bağımsız, Node ile test edilebilir)
+
+const START_GOLD = 50;
+
+const SEEDS = {
+  basic: { id: 'basic', name: 'Papatya Tohumu', emoji: '🌼', cost: 15,  growTime: 10, hatchTime: 8,  unlock: 0, odds: [0.80, 0.18, 0.02], sell: 5 },
+  star:  { id: 'star',  name: 'Yıldız Tohumu',  emoji: '⭐', cost: 120, growTime: 20, hatchTime: 15, unlock: 1, odds: [0.50, 0.40, 0.10], sell: 40 },
+  moon:  { id: 'moon',  name: 'Ay Tohumu',      emoji: '🌙', cost: 600, growTime: 30, hatchTime: 25, unlock: 2, odds: [0.20, 0.50, 0.30], sell: 200 },
+};
+const SEED_ORDER = ['basic', 'star', 'moon'];
+
+const ELEMENTS = ['fire', 'water', 'candy'];
+const ELEMENT_INFO = {
+  fire:  { name: 'Ateş',  emoji: '🔥' },
+  water: { name: 'Su',    emoji: '💧' },
+  candy: { name: 'Şeker', emoji: '🍬' },
+};
+const RARITIES = ['common', 'rare', 'legendary'];
+const RARITY_INFO = {
+  common:    { name: 'Sıradan',  income: 1 },
+  rare:      { name: 'Nadir',    income: 4 },
+  legendary: { name: 'Efsanevi', income: 15 },
+};
+
+const CREATURES = {
+  'fire-common':     { name: 'Kıvılcık' },
+  'fire-rare':       { name: 'Közbaş' },
+  'fire-legendary':  { name: 'Alev Ejderi' },
+  'water-common':    { name: 'Damlacık' },
+  'water-rare':      { name: 'Köpükçük' },
+  'water-legendary': { name: 'Okyanus Kralı' },
+  'candy-common':    { name: 'Lokumcuk' },
+  'candy-rare':      { name: 'Pamukşek' },
+  'candy-legendary': { name: 'Gökkuşağı Şekeri' },
+};
+const CREATURE_KINDS = Object.keys(CREATURES);
+
+const ISLAND_LEVELS = [
+  { maxFields: 2,  maxIncubators: 1, creatureCap: 6,  cost: 0 },
+  { maxFields: 4,  maxIncubators: 2, creatureCap: 12, cost: 500 },
+  { maxFields: 6,  maxIncubators: 3, creatureCap: 20, cost: 3000 },
+  { maxFields: 8,  maxIncubators: 4, creatureCap: 30, cost: 15000 },
+  { maxFields: 10, maxIncubators: 5, creatureCap: 40, cost: 60000 },
+];
+const MAX_LEVEL = ISLAND_LEVELS.length - 1;
+
+// Maks. seviye sonrası altın harcama alanı: Altın Anıtlar.
+// Her anıt geliri +%10 artırır; fiyat ×1.7 büyür → geri ödeme süresi her anıtta uzar, kontrolsüz büyüme olmaz.
+const MONUMENTS = [
+  { name: 'Kıvılcım Heykeli', emoji: '🔥' }, { name: 'Damla Çeşmesi', emoji: '⛲' }, { name: 'Lokum Kulesi', emoji: '🍬' },
+  { name: 'Yıldız Feneri', emoji: '⭐' }, { name: 'Ay Kapısı', emoji: '🌙' }, { name: 'Kristal Ağaç', emoji: '💎' },
+  { name: 'Bulut Köprüsü', emoji: '☁️' }, { name: 'Ejder Anıtı', emoji: '🐉' }, { name: 'Gökkuşağı Kemeri', emoji: '🌈' },
+  { name: 'Sihirli Taç', emoji: '👑' },
+];
+const MONUMENT_BASE_COST = 50000;
+const MONUMENT_GROWTH = 1.7;
+const MONUMENT_BONUS = 0.10;
+
+// ---- bağlılık özellikleri (hepsi sınırlı: sonsuz para üretmez) ----
+const STAR = { firstWait: 25, minGap: 45, maxGap: 90, life: 9, minReward: 25, incomeSecs: 10 };
+const PET = { cooldown: 20, incomeSecs: 1 };
+const OFFLINE = { maxSecs: 7200, rate: 0.5 };
+const DAILY = { base: 50, incomeSecs: 30, maxStreak: 7 };
+const discoveredCount = s => Object.keys(s.discovered).length;
+const hasRarity = r => s => Object.keys(s.discovered).some(k => k.endsWith('-' + r)) ? 1 : 0;
+const QUESTS = [
+  { id: 'plant1',  text: 'İlk tohumunu ek',             emoji: '🌱', stat: 'planted', target: 1,  reward: 20 },
+  { id: 'hatch1',  text: 'İlk yaratığını çıkar',        emoji: '🐣', stat: 'hatched', target: 1,  reward: 30 },
+  { id: 'pet5',    text: 'Yaratıklarını 5 kez sev',     emoji: '💖', stat: 'pets',    target: 5,  reward: 40 },
+  { id: 'field2',  text: '2. tarlanı aç',               emoji: '🌾', fn: s => s.fields.length, target: 2, reward: 50 },
+  { id: 'star1',   text: 'Kayan yıldız yakala',         emoji: '🌠', stat: 'stars',   target: 1,  reward: 60 },
+  { id: 'plant10', text: '10 tohum ek',                 emoji: '🌼', stat: 'planted', target: 10, reward: 100 },
+  { id: 'island1', text: 'Adanı büyüt',                 emoji: '🏝️', fn: s => s.islandLevel, target: 1, reward: 150 },
+  { id: 'rare1',   text: 'Nadir bir yaratık bul',       emoji: '💎', fn: hasRarity('rare'), target: 1, reward: 200 },
+  { id: 'hatch10', text: '10 yaratık çıkar',            emoji: '🥚', stat: 'hatched', target: 10, reward: 300 },
+  { id: 'book5',   text: 'Koleksiyonda 5 tür bul',      emoji: '📖', fn: discoveredCount, target: 5, reward: 500 },
+  { id: 'island2', text: 'Adanı 2. seviyeye çıkar',     emoji: '🏝️', fn: s => s.islandLevel, target: 2, reward: 800 },
+  { id: 'pet50',   text: 'Yaratıklarını 50 kez sev',    emoji: '💕', stat: 'pets',    target: 50, reward: 1000 },
+  { id: 'legend1', text: 'Efsanevi bir yaratık bul',    emoji: '👑', fn: hasRarity('legendary'), target: 1, reward: 1000 },
+  { id: 'star10',  text: '10 kayan yıldız yakala',      emoji: '✨', stat: 'stars',   target: 10, reward: 1200 },
+  { id: 'hatch30', text: '30 yaratık çıkar',            emoji: '🎉', stat: 'hatched', target: 30, reward: 2000 },
+  { id: 'island3', text: 'Adanı 3. seviyeye çıkar',     emoji: '🏝️', fn: s => s.islandLevel, target: 3, reward: 3000 },
+  { id: 'book9',   text: 'Koleksiyonu tamamla (9/9)',   emoji: '🏆', fn: discoveredCount, target: 9, reward: 5000 },
+  { id: 'island4', text: 'Adanı en büyük yap',          emoji: '🌍', fn: s => s.islandLevel, target: 4, reward: 20000 },
+  { id: 'monu1',   text: 'İlk altın anıtı dik',         emoji: '🗿', fn: s => s.monuments, target: 1, reward: 25000 },
+  { id: 'monu10',  text: 'Tüm anıtları dik',            emoji: '🌈', fn: s => s.monuments, target: 10, reward: 100000 },
+];
+
+// Deterministik RNG (testlerde tekrar üretilebilirlik için)
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function newState() {
+  return {
+    version: 1,
+    gold: START_GOLD,
+    islandLevel: 0,
+    fields: [emptyField()],
+    incubators: [emptyIncubator()],
+    eggs: [],
+    creatures: [],
+    discovered: {},
+    nextId: 1,
+    monuments: 0,
+    stats: { earned: 0, spent: 0, sold: 0, bonus: 0, time: 0, gifts: 0, hatched: 0, planted: 0, pets: 0, stars: 0 },
+    star: { active: false, wait: STAR.firstWait, life: 0 },
+    questsClaimed: {},
+    daily: { last: null, streak: 0 },
+  };
+}
+function emptyField() { return { seed: null, elapsed: 0, element: null }; }
+function emptyIncubator() { return { egg: null, elapsed: 0 }; }
+
+class Game {
+  constructor(state = newState(), opts = {}) {
+    this.s = state;
+    state.monuments = Number.isInteger(state.monuments) ? Math.max(0, Math.min(state.monuments, MONUMENTS.length)) : 0; // eski/bozuk kayıtlar
+    // eski kayıtları yeni alanlarla tamamla
+    const d = newState();
+    if (!state.stats || typeof state.stats !== 'object') state.stats = {};
+    for (const k of Object.keys(d.stats)) if (typeof state.stats[k] !== 'number' || !isFinite(state.stats[k])) state.stats[k] = d.stats[k];
+    if (!state.star || typeof state.star !== 'object') state.star = d.star;
+    if (!state.questsClaimed || typeof state.questsClaimed !== 'object') state.questsClaimed = {};
+    if (!state.daily || typeof state.daily !== 'object') state.daily = d.daily;
+    this.rng = opts.rng || Math.random;
+    this.rescue = opts.rescue !== false; // peri hediyesi (ilerleyememe koruması)
+    this.events = [];
+  }
+
+  // ---------- türetilmiş değerler ----------
+  get level() { return ISLAND_LEVELS[this.s.islandLevel]; }
+  incomePerSec() {
+    let sum = 0;
+    for (const c of this.s.creatures) sum += RARITY_INFO[c.rarity].income;
+    return sum * this.incomeMultiplier();
+  }
+  incomeMultiplier() { return 1 + MONUMENT_BONUS * Math.min(this.s.monuments, MONUMENTS.length); }
+  canBuyMonument() { return this.s.islandLevel >= MAX_LEVEL && this.s.monuments < MONUMENTS.length; }
+  monumentCost() { return this.s.monuments >= MONUMENTS.length ? Infinity : Math.round(MONUMENT_BASE_COST * Math.pow(MONUMENT_GROWTH, this.s.monuments)); }
+  fieldCost() { return Math.round(50 * Math.pow(1.6, this.s.fields.length - 1)); }
+  incubatorCost() { return Math.round(100 * Math.pow(2, this.s.incubators.length - 1)); }
+  expandCost() { return this.s.islandLevel >= MAX_LEVEL ? Infinity : ISLAND_LEVELS[this.s.islandLevel + 1].cost; }
+  canAddField() { return this.s.fields.length < this.level.maxFields; }
+  canAddIncubator() { return this.s.incubators.length < this.level.maxIncubators; }
+  seedUnlocked(id) { return SEEDS[id].unlock <= this.s.islandLevel; }
+  isFieldReady(i) { const f = this.s.fields[i]; return !!f && !!f.seed && f.elapsed >= SEEDS[f.seed].growTime; }
+  creatureCapFull() { return this.s.creatures.length >= this.level.creatureCap; }
+
+  // ---------- zaman ----------
+  tick(dt) {
+    if (typeof dt !== 'number' || !isFinite(dt) || dt <= 0) return;
+    // büyük adımları parçala (sekme arka plandaysa vb.)
+    let remaining = Math.min(dt, 3600);
+    while (remaining > 0) {
+      const step = Math.min(remaining, 0.5);
+      this._step(step);
+      remaining -= step;
+    }
+  }
+  _step(dt) {
+    const s = this.s;
+    s.stats.time += dt;
+    if (!this._noIncome) {
+      const inc = this.incomePerSec() * dt;
+      s.gold += inc;
+      s.stats.earned += inc;
+    }
+    // kayan yıldız
+    const st = s.star;
+    if (st.active) {
+      st.life -= dt;
+      if (st.life <= 0) { st.active = false; st.wait = this._starGap(); this.events.push({ type: 'starGone' }); }
+    } else if (s.creatures.length > 0) {
+      st.wait -= dt;
+      if (st.wait <= 0) { st.active = true; st.life = STAR.life; this.events.push({ type: 'starSpawn' }); }
+    }
+
+    for (const f of s.fields) {
+      if (f.seed) f.elapsed = Math.min(f.elapsed + dt, SEEDS[f.seed].growTime);
+    }
+    for (const inc of s.incubators) {
+      if (!inc.egg) continue;
+      const need = SEEDS[inc.egg.tier].hatchTime;
+      inc.elapsed = Math.min(inc.elapsed + dt, need);
+      if (inc.elapsed >= need && !this.creatureCapFull()) this._hatch(inc);
+    }
+    this._checkRescue();
+  }
+
+  _hatch(inc) {
+    const egg = inc.egg;
+    const odds = SEEDS[egg.tier].odds;
+    const r = this.rng();
+    let rarity = 'common';
+    if (r >= odds[0] + odds[1]) rarity = 'legendary';
+    else if (r >= odds[0]) rarity = 'rare';
+    const kind = `${egg.element}-${rarity}`;
+    const creature = { id: this.s.nextId++, kind, element: egg.element, rarity };
+    this.s.creatures.push(creature);
+    const isNew = !this.s.discovered[kind];
+    this.s.discovered[kind] = (this.s.discovered[kind] || 0) + 1;
+    this.s.stats.hatched++;
+    inc.egg = null;
+    inc.elapsed = 0;
+    this.events.push({ type: 'hatch', creature, isNew });
+  }
+
+  // Hiç kaynağı kalmayan oyuncuya bedava (satılamaz) yumurta
+  isStuck() {
+    const s = this.s;
+    return s.gold < SEEDS.basic.cost && s.creatures.length === 0 && s.eggs.length === 0 &&
+      s.fields.every(f => !f.seed) && s.incubators.every(i => !i.egg);
+  }
+  _checkRescue() {
+    if (!this.rescue || !this.isStuck()) return;
+    const egg = { id: this.s.nextId++, element: this._randElement(), tier: 'basic', gift: true };
+    this.s.eggs.push(egg);
+    this.s.stats.gifts++;
+    this.events.push({ type: 'gift', egg });
+  }
+  _starGap() { return STAR.minGap + this.rng() * (STAR.maxGap - STAR.minGap); }
+  _bonus(amount) {
+    amount = Math.max(0, Math.round(amount));
+    this.s.gold += amount; this.s.stats.bonus += amount;
+    return amount;
+  }
+
+  // ---------- bağlılık özellikleri ----------
+  starReward() { return Math.max(STAR.minReward, Math.round(this.incomePerSec() * STAR.incomeSecs)); }
+  catchStar() {
+    const st = this.s.star;
+    if (!st.active) return fail('Yıldız yok');
+    st.active = false; st.wait = this._starGap();
+    this.s.stats.stars++;
+    return ok({ reward: this._bonus(this.starReward()) });
+  }
+  petReady(c) { return !!c && this.s.stats.time - (c.petAt ?? -Infinity) >= PET.cooldown; }
+  petCreature(id) {
+    const c = this.s.creatures.find(x => x.id === id);
+    if (!c) return fail('Yaratık yok');
+    if (!this.petReady(c)) return fail('Biraz dinleniyor');
+    c.petAt = this.s.stats.time;
+    this.s.stats.pets++;
+    const reward = Math.max(1, RARITY_INFO[c.rarity].income * this.incomeMultiplier() * PET.incomeSecs);
+    return ok({ reward: this._bonus(reward) });
+  }
+  // Oyun kapalıyken geçen süre: gelirin yarısı, en fazla 2 saat; tarlalar/kuluçkalar da ilerler
+  applyOffline(seconds) {
+    if (typeof seconds !== 'number' || !isFinite(seconds) || seconds < 10) return 0;
+    const t = Math.min(seconds, OFFLINE.maxSecs);
+    const reward = this._bonus(this.incomePerSec() * t * OFFLINE.rate);
+    this._noIncome = true;
+    try { let r = t; while (r > 0) { const k = Math.min(r, 3600); this.tick(k); r -= k; } }
+    finally { this._noIncome = false; }
+    return reward;
+  }
+  dailyAvailable(today) { return this.s.daily.last !== today; }
+  dailyPreview(today, yesterday) {
+    const streak = this.s.daily.last === yesterday ? this.s.daily.streak + 1 : 1;
+    return { streak, reward: Math.round((DAILY.base + this.incomePerSec() * DAILY.incomeSecs) * Math.min(streak, DAILY.maxStreak)) };
+  }
+  claimDaily(today, yesterday) {
+    if (!today || !this.dailyAvailable(today)) return fail('Bugünün hediyesi alındı');
+    const { streak, reward } = this.dailyPreview(today, yesterday);
+    this.s.daily = { last: today, streak };
+    return ok({ streak, reward: this._bonus(reward) });
+  }
+  questProgress(q) { return q.fn ? q.fn(this.s) : (this.s.stats[q.stat] || 0); }
+  questDone(q) { return this.questProgress(q) >= q.target; }
+  activeQuests(n = 3) { return QUESTS.filter(q => !this.s.questsClaimed[q.id]).slice(0, n); }
+  claimableQuests() { return this.activeQuests().filter(q => this.questDone(q)).length; }
+  claimQuest(id) {
+    const q = QUESTS.find(x => x.id === id);
+    if (!q) return fail('Görev yok');
+    if (this.s.questsClaimed[id]) return fail('Zaten alındı');
+    if (!this.questDone(q)) return fail('Görev bitmedi');
+    this.s.questsClaimed[id] = true;
+    return ok({ reward: this._bonus(q.reward) });
+  }
+
+  _randElement() { return ELEMENTS[Math.floor(this.rng() * ELEMENTS.length) % ELEMENTS.length]; }
+
+  _spend(amount) {
+    if (!(amount > 0) || !isFinite(amount)) return false;
+    if (this.s.gold < amount) return false;
+    this.s.gold -= amount;
+    this.s.stats.spent += amount;
+    return true;
+  }
+
+  // ---------- oyuncu eylemleri (hepsi {ok, reason} döner) ----------
+  plant(fieldIdx, seedId) {
+    const f = this.s.fields[fieldIdx];
+    const seed = SEEDS[seedId];
+    if (!f) return fail('Tarla yok');
+    if (!seed) return fail('Tohum yok');
+    if (f.seed) return fail('Tarla dolu');
+    if (!this.seedUnlocked(seedId)) return fail(`Ada seviyesi ${seed.unlock} gerekli`);
+    if (!this._spend(seed.cost)) return fail('Yeterli altın yok');
+    f.seed = seedId; f.elapsed = 0; f.element = this._randElement();
+    this.s.stats.planted++;
+    return ok();
+  }
+
+  harvest(fieldIdx) {
+    const f = this.s.fields[fieldIdx];
+    if (!f || !f.seed) return fail('Tarla boş');
+    if (!this.isFieldReady(fieldIdx)) return fail('Henüz büyümedi');
+    const egg = { id: this.s.nextId++, element: f.element, tier: f.seed };
+    this.s.eggs.push(egg);
+    f.seed = null; f.elapsed = 0; f.element = null;
+    this.events.push({ type: 'egg', egg });
+    return ok({ egg });
+  }
+
+  incubate(eggId, incIdx) {
+    const ei = this.s.eggs.findIndex(e => e.id === eggId);
+    if (ei < 0) return fail('Yumurta yok');
+    if (incIdx === undefined) incIdx = this.s.incubators.findIndex(i => !i.egg);
+    const inc = this.s.incubators[incIdx];
+    if (!inc) return fail('Boş kuluçka makinesi yok');
+    if (inc.egg) return fail('Makine dolu');
+    inc.egg = this.s.eggs.splice(ei, 1)[0];
+    inc.elapsed = 0;
+    return ok();
+  }
+
+  sellEgg(eggId) {
+    const ei = this.s.eggs.findIndex(e => e.id === eggId);
+    if (ei < 0) return fail('Yumurta yok');
+    const egg = this.s.eggs[ei];
+    const price = egg.gift ? 0 : SEEDS[egg.tier].sell;
+    this.s.eggs.splice(ei, 1);
+    this.s.gold += price;
+    this.s.stats.sold += price;
+    this._checkRescue();
+    return ok({ price });
+  }
+
+  buyField() {
+    if (!this.canAddField()) return fail('Ada dolu, adayı büyüt');
+    if (!this._spend(this.fieldCost())) return fail('Yeterli altın yok');
+    this.s.fields.push(emptyField());
+    this._checkRescue();
+    return ok();
+  }
+
+  buyIncubator() {
+    if (!this.canAddIncubator()) return fail('Ada dolu, adayı büyüt');
+    if (!this._spend(this.incubatorCost())) return fail('Yeterli altın yok');
+    this.s.incubators.push(emptyIncubator());
+    this._checkRescue();
+    return ok();
+  }
+
+  expandIsland() {
+    if (this.s.islandLevel >= MAX_LEVEL) return fail('Ada en büyük boyutta');
+    if (!this._spend(this.expandCost())) return fail('Yeterli altın yok');
+    this.s.islandLevel++;
+    this.events.push({ type: 'expand', level: this.s.islandLevel });
+    this._checkRescue();
+    return ok();
+  }
+
+  buyMonument() {
+    if (this.s.islandLevel < MAX_LEVEL) return fail('Önce adayı en büyük boyuta getir');
+    if (this.s.monuments >= MONUMENTS.length) return fail('Tüm anıtlar dikildi');
+    if (!this._spend(this.monumentCost())) return fail('Yeterli altın yok');
+    const m = MONUMENTS[this.s.monuments++];
+    this.events.push({ type: 'monument', index: this.s.monuments - 1, monument: m, mult: this.incomeMultiplier() });
+    return ok({ monument: m });
+  }
+
+  // Ada doluyken daha nadir yaratığa yer açmak için (altın vermez → sömürü yok)
+  releaseWeakest() {
+    const cs = this.s.creatures;
+    if (cs.length === 0) return fail('Yaratık yok');
+    let wi = 0;
+    for (let i = 1; i < cs.length; i++) {
+      if (RARITY_INFO[cs[i].rarity].income < RARITY_INFO[cs[wi].rarity].income) wi = i;
+    }
+    const [c] = cs.splice(wi, 1);
+    this.events.push({ type: 'release', creature: c });
+    this._checkRescue();
+    return ok({ creature: c });
+  }
+
+  // ---------- kayıt ----------
+  serialize() { return JSON.stringify(this.s); }
+  static load(json, opts) {
+    try {
+      const s = JSON.parse(json);
+      if (!s || s.version !== 1 || !Array.isArray(s.fields) || !isFinite(s.gold)) return null;
+      return new Game(s, opts);
+    } catch { return null; }
+  }
+}
+
+function ok(extra = {}) { return { ok: true, ...extra }; }
+function fail(reason) { return { ok: false, reason }; }
+
+// ---- ses ----
+// Sihirli Ada — dosyasız müzik ve ses efektleri (Web Audio ile anında üretilir)
+
+const NOTE = n => 440 * Math.pow(2, (n - 69) / 12); // MIDI → Hz
+
+class Sound {
+  constructor() {
+    this.ctx = null;
+    this.musicOn = localStorage.getItem('sa-music') !== '0';
+    this.sfxOn = localStorage.getItem('sa-sfx') !== '0';
+    this.step = 0;
+    this.nextTime = 0;
+    this.timer = null;
+  }
+
+  // Tarayıcılar sesi ancak bir tıklamadan sonra açar
+  unlock() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      this.ctx = new AC();
+      this.master = this.ctx.createGain(); this.master.gain.value = 0.9;
+      this.master.connect(this.ctx.destination);
+      this.musicBus = this.ctx.createGain(); this.musicBus.gain.value = this.musicOn ? 0.32 : 0;
+      this.musicBus.connect(this.master);
+      this.sfxBus = this.ctx.createGain(); this.sfxBus.gain.value = this.sfxOn ? 0.7 : 0;
+      this.sfxBus.connect(this.master);
+      // yumuşak yankı
+      this.delay = this.ctx.createDelay(); this.delay.delayTime.value = 0.28;
+      const fb = this.ctx.createGain(); fb.gain.value = 0.25;
+      const wet = this.ctx.createGain(); wet.gain.value = 0.22;
+      this.delay.connect(fb); fb.connect(this.delay); this.delay.connect(wet); wet.connect(this.musicBus);
+      this.noiseBuf = this.ctx.createBuffer(1, this.ctx.sampleRate * 0.5, this.ctx.sampleRate);
+      const d = this.noiseBuf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (this.ctx.state === 'suspended') this.ctx.resume();
+    if (!this.timer) { this.nextTime = this.ctx.currentTime + 0.1; this.timer = setInterval(() => this._schedule(), 50); }
+  }
+
+  toggleMusic() {
+    this.musicOn = !this.musicOn; localStorage.setItem('sa-music', this.musicOn ? '1' : '0');
+    if (this.musicBus) this.musicBus.gain.setTargetAtTime(this.musicOn ? 0.32 : 0, this.ctx.currentTime, 0.2);
+    return this.musicOn;
+  }
+  toggleSfx() {
+    this.sfxOn = !this.sfxOn; localStorage.setItem('sa-sfx', this.sfxOn ? '1' : '0');
+    if (this.sfxBus) this.sfxBus.gain.value = this.sfxOn ? 0.7 : 0;
+    return this.sfxOn;
+  }
+
+  // ---------- temel sesler ----------
+  _tone(freq, t, dur, { type = 'sine', vol = 0.3, bus, attack = 0.005, slideTo, echo = false } = {}) {
+    const c = this.ctx, o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(bus || this.sfxBus);
+    if (echo) g.connect(this.delay);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+  _noise(t, dur, { vol = 0.2, freq = 6000, bus, type = 'highpass' } = {}) {
+    const c = this.ctx, src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = this.noiseBuf; f.type = type; f.frequency.value = freq;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(f); f.connect(g); g.connect(bus || this.sfxBus);
+    src.start(t); src.stop(t + dur + 0.02);
+  }
+
+  // ---------- müzik: neşeli ada şarkısı (I–vi–IV–V, 104 BPM) ----------
+  _schedule() {
+    if (!this.ctx) return;
+    const spb = 60 / 104 / 2; // sekizlik nota
+    while (this.nextTime < this.ctx.currentTime + 0.2) {
+      this._playStep(this.step, this.nextTime, spb);
+      this.nextTime += spb;
+      this.step = (this.step + 1) % 128;
+    }
+  }
+  _playStep(step, t, spb) {
+    if (!this.musicOn) return;
+    const bus = this.musicBus;
+    const bar = Math.floor(step / 8) % 16, beat = step % 8;
+    // 4 akorluk döngü; ikinci yarıda ara bölüm
+    const progA = [[60, 64, 67], [57, 60, 64], [53, 57, 60], [55, 59, 62]]; // C Am F G
+    const progB = [[53, 57, 60], [55, 59, 62], [52, 55, 60], [57, 60, 64]]; // F G Em Am
+    const section = bar < 8 ? progA : progB;
+    const chord = section[Math.floor(bar / 2) % 4];
+    // bas
+    if (beat === 0 || beat === 4) this._tone(NOTE(chord[0] - 24), t, spb * 3, { type: 'triangle', vol: 0.32, bus });
+    if (beat === 6 && bar % 2 === 1) this._tone(NOTE(chord[2] - 24), t, spb * 1.5, { type: 'triangle', vol: 0.22, bus });
+    // yumuşak akor
+    if (beat === 0 && bar % 2 === 0) chord.forEach(n => this._tone(NOTE(n), t, spb * 14, { type: 'sine', vol: 0.05, bus, attack: 0.25 }));
+    // ritim
+    if (beat === 0 || beat === 4) this._tone(150, t, 0.18, { vol: 0.35, bus, slideTo: 45 });
+    if (beat === 2 || beat === 6) this._noise(t, 0.12, { vol: 0.08, freq: 2500, bus, type: 'bandpass' });
+    if (beat % 2 === 1) this._noise(t, 0.04, { vol: 0.035, freq: 8000, bus });
+    // melodi: pentatonik, akor notalarına çekilen, her 8 ölçüde tekrar eden motif
+    const pattern = [1, 0, 1, 1, 0, 1, 1, 0];
+    if (pattern[(beat + bar) % 8]) {
+      const scale = [72, 74, 76, 79, 81, 84];
+      const seed = (bar % 8) * 13 + beat * 7;
+      let n = scale[(seed * 5 + (bar < 8 ? 0 : 2)) % scale.length];
+      if (beat === 0) n = chord[2] + 12;
+      this._tone(NOTE(n), t, spb * 1.6, { type: 'triangle', vol: 0.11, bus, echo: true });
+      this._tone(NOTE(n + 12), t, spb * 0.8, { type: 'sine', vol: 0.03, bus });
+    }
+    // her 16 ölçüde parıltı
+    if (bar === 15 && beat === 4) [84, 88, 91, 96].forEach((n, i) => this._tone(NOTE(n), t + i * 0.07, 0.4, { vol: 0.05, bus, echo: true }));
+  }
+
+  // ---------- efektler ----------
+  play(name) {
+    if (!this.ctx || !this.sfxOn) return;
+    const t = this.ctx.currentTime + 0.01;
+    const T = (f, d, o = {}) => this._tone(f, t + (o.at || 0), d, o);
+    switch (name) {
+      case 'click': T(880, 0.07, { type: 'square', vol: 0.08 }); break;
+      case 'plant': T(330, 0.12, { type: 'triangle', vol: 0.25, slideTo: 660 }); this._noise(t, 0.1, { vol: 0.08, freq: 1200, type: 'lowpass' }); break;
+      case 'harvest': [72, 76, 79].forEach((n, i) => T(NOTE(n), 0.18, { at: i * 0.06, type: 'triangle', vol: 0.22 })); T(500, 0.08, { vol: 0.3, slideTo: 1200 }); break;
+      case 'coin': T(NOTE(83), 0.08, { type: 'square', vol: 0.1 }); T(NOTE(88), 0.25, { at: 0.07, type: 'square', vol: 0.1 }); break;
+      case 'pet': T(600, 0.15, { vol: 0.25, slideTo: 1100 }); T(900, 0.12, { at: 0.12, vol: 0.18, slideTo: 1500 }); break;
+      case 'tired': T(300, 0.15, { vol: 0.15, slideTo: 200 }); break;
+      case 'crack': this._noise(t, 0.08, { vol: 0.3, freq: 3000 }); this._noise(t + 0.12, 0.08, { vol: 0.3, freq: 3500 }); break;
+      case 'hatch': [60, 64, 67, 72].forEach((n, i) => T(NOTE(n), 0.3, { at: i * 0.08, type: 'triangle', vol: 0.25 })); break;
+      case 'rare': [67, 71, 74, 79, 83].forEach((n, i) => T(NOTE(n), 0.35, { at: i * 0.07, type: 'triangle', vol: 0.25 })); break;
+      case 'legendary':
+        [60, 64, 67, 72, 76, 79, 84].forEach((n, i) => T(NOTE(n), 0.5, { at: i * 0.08, type: 'square', vol: 0.09 }));
+        [72, 76, 79, 84].forEach(n => T(NOTE(n), 1.4, { at: 0.6, type: 'triangle', vol: 0.12 }));
+        break;
+      case 'star': for (let i = 0; i < 8; i++) T(NOTE(84 + i * 2), 0.2, { at: i * 0.04, vol: 0.12 }); break;
+      case 'starSpawn': T(NOTE(96), 0.5, { vol: 0.08 }); T(NOTE(100), 0.5, { at: 0.12, vol: 0.06 }); break;
+      case 'expand': [60, 67, 72, 76, 79, 84].forEach((n, i) => T(NOTE(n), 0.6, { at: i * 0.1, type: 'triangle', vol: 0.22 })); this._tone(80, t, 0.6, { vol: 0.4, slideTo: 40 }); break;
+      case 'quest': [76, 79, 84].forEach((n, i) => T(NOTE(n), 0.3, { at: i * 0.09, type: 'square', vol: 0.09 })); break;
+      case 'error': T(180, 0.18, { type: 'square', vol: 0.08, slideTo: 120 }); break;
+      case 'open': T(520, 0.1, { vol: 0.15, slideTo: 780 }); break;
+      case 'close': T(700, 0.1, { vol: 0.12, slideTo: 420 }); break;
+    }
+  }
+}
+
+// ---- main ----
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const sound = new Sound();
+
+// ====================== oyun durumu ======================
+const SAVE_KEY = 'sihirli-ada-v1';
+const params = new URLSearchParams(location.search);
+const SPEED = Math.max(0.1, Math.min(50, Number(params.get('speed')) || 1));
+if (params.has('reset')) localStorage.removeItem(SAVE_KEY);
+let game = Game.load(localStorage.getItem(SAVE_KEY) || '') || new Game(newState());
+window.game = game; // test/hata ayıklama için
+const save = () => { try { localStorage.setItem(SAVE_KEY, game.serialize()); localStorage.setItem('sa-last', String(Date.now())); } catch {} };
+// oyun kapalıyken geçen süre
+const lastSeen = Number(localStorage.getItem('sa-last')) || 0;
+const offlineSecs = lastSeen && game.s.creatures.length ? (Date.now() - lastSeen) / 1000 : 0;
+const offlineReward = game.applyOffline(offlineSecs);
+game.events.length = 0;
+setInterval(save, 3000);
+addEventListener('beforeunload', save);
+
+// ====================== renkler ======================
+const CREATURE_COLORS = {
+  'fire-common': 0xff8a5c, 'fire-rare': 0xff4f5e, 'fire-legendary': 0xffb300,
+  'water-common': 0x6ec6ff, 'water-rare': 0x3d7bff, 'water-legendary': 0x22d6c0,
+  'candy-common': 0xffb3de, 'candy-rare': 0xc48bff, 'candy-legendary': 0xff5fa8,
+};
+const EGG_COLORS = { fire: 0xff7043, water: 0x4fc3f7, candy: 0xf48fb1 };
+const TIER_SPOT = { basic: 0xffffff, star: 0xffd23f, moon: 0x8e6bff };
+const FLOWER = { basic: 0xffffff, star: 0xffd23f, moon: 0x9b7bff };
+const hex = n => '#' + n.toString(16).padStart(6, '0');
+
+// ====================== three.js temel ======================
+const canvas = document.getElementById('scene');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.style.background = 'linear-gradient(#7ec8ff 0%, #bfe6ff 55%, #ffe3f3 100%)';
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0xcdeaff, 30, 70);
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 200);
+camera.position.set(0, 12, 16);
+const controls = new OrbitControls(camera, canvas);
+controls.enablePan = false;
+controls.enableDamping = true;
+controls.minDistance = 8; controls.maxDistance = 70;
+controls.minPolarAngle = 0.35; controls.maxPolarAngle = 1.25;
+controls.target.set(0, 0.5, 0);
+
+scene.add(new THREE.HemisphereLight(0xfff6e0, 0x8a7bb5, 1.4));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+sun.position.set(8, 16, 6);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 50 });
+scene.add(sun);
+
+const matCache = new Map();
+function mat(color, extra = {}) {
+  const key = color + JSON.stringify(extra);
+  if (!matCache.has(key)) matCache.set(key, new THREE.MeshStandardMaterial({ color, flatShading: true, roughness: 0.85, metalness: 0, ...extra }));
+  return matCache.get(key);
+}
+function mesh(geo, material, { cast = true, receive = false } = {}) {
+  const m = new THREE.Mesh(geo, material); m.castShadow = cast; m.receiveShadow = receive; return m;
+}
+function jitter(geo, amount, rng, filter = () => true) {
+  const p = geo.attributes.position;
+  const seen = new Map();
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    if (!filter(x, y, z)) continue;
+    const k = `${x.toFixed(3)},${y.toFixed(3)},${z.toFixed(3)}`;
+    if (!seen.has(k)) seen.set(k, [(rng() - .5) * amount, (rng() - .5) * amount, (rng() - .5) * amount]);
+    const d = seen.get(k);
+    p.setXYZ(i, x + d[0], y + d[1], z + d[2]);
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
+
+// ====================== ada ======================
+const ISLAND_R = [4.6, 5.6, 6.6, 7.6, 8.6];
+const SLOT_POS = (() => {
+  const pts = [];
+  for (let x = -3; x <= 3; x++) for (let z = -3; z <= 3; z++) {
+    const p = new THREE.Vector2(x * 2.4, z * 2.4);
+    if (p.length() > 2.2) pts.push(p);
+  }
+  pts.sort((a, b) => (a.length() - b.length()) || (b.y - a.y) || (a.x - b.x));
+  return pts.slice(0, 10);
+})();
+const INC_POS = i => { const a = -Math.PI / 2 + i * (Math.PI * 2 / 5); return new THREE.Vector2(Math.cos(a) * 1.15, Math.sin(a) * 1.15 * -1); };
+
+const MONU_POS = i => { const a = Math.PI + 0.35 + i * (Math.PI - 0.7) / (MONUMENTS.length - 1); return new THREE.Vector2(Math.cos(a) * 7.2, Math.sin(a) * 7.2); };
+const islandGroup = new THREE.Group();
+scene.add(islandGroup);
+let islandScale = 1, islandLevelBuilt = -1;
+function buildIsland(level) {
+  islandGroup.clear();
+  const R = ISLAND_R[level];
+  const rng = mulberry32(42 + level);
+  const seg = 10 + level * 2;
+  const top = mesh(jitter(new THREE.CylinderGeometry(R, R * 0.96, 0.8, seg, 1), 0.25, rng, (x, y) => y < 0), mat(0x6fd36a), { receive: true });
+  top.position.y = -0.4;
+  islandGroup.add(top);
+  const dirtH = R * 1.25;
+  const dirtGeo = new THREE.ConeGeometry(R * 0.96, dirtH, seg, 3);
+  dirtGeo.rotateX(Math.PI);
+  jitter(dirtGeo, 0.7, rng, (x, y) => y < dirtH / 2 - 0.01);
+  const dirt = mesh(dirtGeo, mat(0xb07a4f));
+  dirt.position.y = -0.8 - dirtH / 2;
+  islandGroup.add(dirt);
+  const stripe = mesh(new THREE.CylinderGeometry(R * 0.97, R * 0.9, 0.35, seg), mat(0x8c5a3c));
+  stripe.position.y = -0.95; islandGroup.add(stripe);
+  // küçük uçan kayalar
+  for (let i = 0; i < 3 + level; i++) {
+    const a = rng() * Math.PI * 2, r = R + 1.5 + rng() * 2.5;
+    const rock = mesh(jitter(new THREE.DodecahedronGeometry(0.4 + rng() * 0.5, 0), 0.2, rng), mat(0x9c7a60));
+    rock.position.set(Math.cos(a) * r, -2 - rng() * 3, Math.sin(a) * r);
+    rock.userData.float = rng() * 6;
+    const cap = mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.12, 6), mat(0x6fd36a));
+    cap.position.y = 0.35; rock.add(cap);
+    islandGroup.add(rock);
+  }
+  // süsler: ağaç, kaya, çiçek — tarla yerlerinden uzakta
+  const usedSlots = SLOT_POS.slice(0, ISLAND_LEVELS[level].maxFields);
+  const deco = [];
+  let tries = 0;
+  while (deco.length < 6 + level * 4 && tries++ < 400) {
+    const a = rng() * Math.PI * 2, r = 2.2 + rng() * (R - 2.8);
+    const p = new THREE.Vector2(Math.cos(a) * r, Math.sin(a) * r);
+    if (level === MAX_LEVEL && MONUMENTS.some((_, k) => MONU_POS(k).distanceTo(p) < 1.3)) continue;
+    if (usedSlots.some(s => s.distanceTo(p) < 1.6) || p.length() < 2.0 || deco.some(d => d.distanceTo(p) < 1.1)) continue;
+    deco.push(p);
+    const k = rng();
+    let obj;
+    if (k < 0.45 && p.y < 0.5) obj = makeTree(rng); // ağaçlar arkada, kamerayı kapatmasın
+    else if (k < 0.52) { obj = mesh(jitter(new THREE.DodecahedronGeometry(0.35 + rng() * 0.25, 0), 0.15, rng), mat(0xb9b3c9)); obj.position.y = 0.15; }
+    else obj = makeFlowers(rng);
+    obj.position.x = p.x; obj.position.z = p.y;
+    obj.rotation.y = rng() * 6;
+    islandGroup.add(obj);
+  }
+  // kuluçka merkezi zemini
+  const pad = mesh(new THREE.CylinderGeometry(1.9, 1.9, 0.06, 10), mat(0xf6e3b4), { cast: false, receive: true });
+  pad.position.y = 0.03; islandGroup.add(pad);
+  islandLevelBuilt = level;
+}
+function makeTree(rng) {
+  const g = new THREE.Group();
+  const trunk = mesh(new THREE.CylinderGeometry(0.12, 0.18, 0.7, 5), mat(0x8c5a3c)); trunk.position.y = 0.35; g.add(trunk);
+  const colors = [0x3fbf6a, 0x56d17a, 0x2fa65a, 0xff9ec7];
+  const c = colors[Math.floor(rng() * colors.length)];
+  for (let i = 0; i < 3; i++) {
+    const cone = mesh(new THREE.ConeGeometry(0.7 - i * 0.18, 0.8, 6), mat(c));
+    cone.position.y = 0.9 + i * 0.45; g.add(cone);
+  }
+  g.scale.setScalar(0.8 + rng() * 0.6);
+  return g;
+}
+function makeFlowers(rng) {
+  const g = new THREE.Group();
+  const cs = [0xff6fae, 0xffd23f, 0xffffff, 0x9b7bff, 0xff8a5c];
+  for (let i = 0; i < 4; i++) {
+    const s = mesh(new THREE.IcosahedronGeometry(0.1, 0), mat(cs[Math.floor(rng() * cs.length)]));
+    s.position.set((rng() - .5) * 0.7, 0.18, (rng() - .5) * 0.7);
+    const st = mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.18, 3), mat(0x3fa65a));
+    st.position.set(s.position.x, 0.09, s.position.z);
+    g.add(s, st);
+  }
+  return g;
+}
+
+// bulutlar
+const clouds = [];
+for (let i = 0; i < 9; i++) {
+  const g = new THREE.Group();
+  const rng = mulberry32(100 + i);
+  for (let j = 0; j < 4; j++) {
+    const s = mesh(new THREE.IcosahedronGeometry(0.8 + rng() * 0.8, 0), mat(0xffffff, { roughness: 1 }), { cast: false });
+    s.position.set(j * 1.1 - 1.6, rng() * 0.5, rng() * 0.6);
+    g.add(s);
+  }
+  const a = (i / 9) * Math.PI * 2, r = 16 + rng() * 10;
+  g.position.set(Math.cos(a) * r, -3 + rng() * 9, Math.sin(a) * r);
+  g.userData = { a, r, speed: 0.01 + rng() * 0.02 };
+  scene.add(g); clouds.push(g);
+}
+
+// ====================== altın anıtlar ======================
+const monumentGroup = new THREE.Group();
+scene.add(monumentGroup);
+const MONU_COLORS = [0xff6a00, 0x4fc3f7, 0xff8fc8, 0xffd23f, 0x9b7bff, 0x6ff0e0, 0xffffff, 0xff4f5e, 0x7ee081, 0xffb300];
+function makeMonument(i) {
+  const g = new THREE.Group();
+  const gold = mat(0xffcf40, { metalness: 0.45, roughness: 0.35 });
+  const base = mesh(new THREE.CylinderGeometry(0.6, 0.7, 0.3, 6), mat(0xe8dcc8), { receive: true }); base.position.y = 0.15; g.add(base);
+  const col = mesh(new THREE.CylinderGeometry(0.22, 0.3, 1.4, 6), gold); col.position.y = 1.0; g.add(col);
+  const c = MONU_COLORS[i % MONU_COLORS.length];
+  const gemMat = mat(c, { emissive: c, emissiveIntensity: 0.45 });
+  const geos = [new THREE.OctahedronGeometry(0.42), new THREE.IcosahedronGeometry(0.4, 0), new THREE.TorusGeometry(0.32, 0.1, 5, 10), new THREE.DodecahedronGeometry(0.38, 0)];
+  const top = mesh(geos[i % geos.length], gemMat); top.position.y = 2.1; top.userData.spin = true; g.add(top);
+  const ring = mesh(new THREE.TorusGeometry(0.34, 0.05, 4, 10), gold); ring.rotation.x = Math.PI / 2; ring.position.y = 1.7; g.add(ring);
+  const p = MONU_POS(i); g.position.set(p.x, 0, p.y);
+  return g;
+}
+function syncMonuments(dt, t) {
+  while (monumentGroup.children.length < game.s.monuments) {
+    const m = makeMonument(monumentGroup.children.length);
+    m.scale.setScalar(0.01); m.userData.grow = 0;
+    monumentGroup.add(m);
+  }
+  while (monumentGroup.children.length > game.s.monuments) monumentGroup.remove(monumentGroup.children.at(-1));
+  monumentGroup.scale.setScalar(islandScale);
+  monumentGroup.position.y = islandGroup.position.y;
+  monumentGroup.children.forEach((m, i) => {
+    if (m.userData.grow < 1) { m.userData.grow = Math.min(1, m.userData.grow + dt * 1.5); const k = m.userData.grow; m.scale.setScalar(k + Math.sin(k * Math.PI) * 0.3); }
+    m.children.forEach(ch => { if (ch.userData.spin) { ch.rotation.y = t * 1.2 + i; ch.position.y = 2.1 + Math.sin(t * 2 + i) * 0.1; } });
+  });
+}
+
+// ====================== kayan yıldız ======================
+const starObj = new THREE.Group();
+{
+  const core = mesh(new THREE.OctahedronGeometry(0.45), mat(0xffe066, { emissive: 0xffc400, emissiveIntensity: 0.9 }), { cast: false });
+  const halo = new THREE.Mesh(new THREE.SphereGeometry(0.85, 12, 8), new THREE.MeshBasicMaterial({ color: 0xfff6a0, transparent: true, opacity: 0.25 }));
+  starObj.add(core, halo);
+  for (let i = 0; i < 5; i++) {
+    const tr = new THREE.Mesh(new THREE.OctahedronGeometry(0.16 - i * 0.025), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8 - i * 0.14 }));
+    tr.userData.trail = i + 1; starObj.add(tr);
+  }
+  starObj.add(new THREE.PointLight(0xffe066, 6, 8));
+  starObj.traverse(o => { o.userData.click = () => catchStar(); });
+  starObj.visible = false;
+  scene.add(starObj);
+}
+function updateStar(dt, t) {
+  const st = game.s.star;
+  starObj.visible = st.active;
+  if (!st.active) return;
+  const k = 1 - st.life / 9; // 0 → 1
+  const R = ISLAND_R[game.s.islandLevel];
+  starObj.position.set(-R + k * 2 * R, 4.2 + Math.sin(k * Math.PI) * 1.5, 1.5 + Math.sin(t * 1.3) * 0.8);
+  starObj.children[0].rotation.y = t * 4;
+  starObj.children.forEach(ch => { if (ch.userData.trail) ch.position.set(-ch.userData.trail * 0.4, Math.sin(t * 6 + ch.userData.trail) * 0.08, 0); });
+  setLabel('star', starObj.position.clone().add(new THREE.Vector3(0, 0.9, 0)), '🌟', 'star', catchStar);
+}
+
+// ====================== yumurta modeli ======================
+function makeEgg(element, tier, scale = 1) {
+  const g = new THREE.Group();
+  const geo = new THREE.SphereGeometry(0.32, 8, 6); geo.scale(1, 1.3, 1);
+  const e = mesh(geo, mat(EGG_COLORS[element])); g.add(e);
+  for (let i = 0; i < 4; i++) {
+    const a = i * 1.7;
+    const sp = mesh(new THREE.IcosahedronGeometry(0.07, 0), mat(TIER_SPOT[tier] || 0xffffff));
+    sp.position.set(Math.cos(a) * 0.29, -0.1 + (i % 2) * 0.22, Math.sin(a) * 0.29);
+    g.add(sp);
+  }
+  g.scale.setScalar(scale);
+  return g;
+}
+
+// ====================== yaratık modeli ======================
+function makeCreature(kind) {
+  const [el, rar] = kind.split('-');
+  const col = CREATURE_COLORS[kind];
+  const g = new THREE.Group();
+  const inner = new THREE.Group(); g.add(inner);
+  const bodyMat = rar === 'legendary' ? mat(col, { emissive: col, emissiveIntensity: 0.25 }) : mat(col);
+  const body = mesh(new THREE.IcosahedronGeometry(1, 1), bodyMat);
+  body.scale.set(1, 0.92, 1); body.position.y = 1; inner.add(body);
+  for (const sx of [-1, 1]) {
+    const eye = mesh(new THREE.SphereGeometry(0.27, 8, 6), mat(0xffffff), { cast: false });
+    eye.position.set(sx * 0.38, 1.15, 0.78); inner.add(eye);
+    const pupil = mesh(new THREE.SphereGeometry(0.15, 8, 6), mat(0x2a1f3d), { cast: false });
+    pupil.position.set(sx * 0.38, 1.15, 0.99); inner.add(pupil);
+    const shine = mesh(new THREE.SphereGeometry(0.05, 6, 4), mat(0xffffff), { cast: false });
+    shine.position.set(sx * 0.38 + 0.06, 1.22, 1.12); inner.add(shine);
+    const blush = mesh(new THREE.SphereGeometry(0.13, 6, 4), mat(0xff8fb8), { cast: false });
+    blush.scale.set(1, 0.6, 0.4); blush.position.set(sx * 0.66, 0.9, 0.7); inner.add(blush);
+    const foot = mesh(new THREE.SphereGeometry(0.26, 6, 4), mat(new THREE.Color(col).multiplyScalar(0.75).getHex()));
+    foot.scale.set(1, 0.6, 1.2); foot.position.set(sx * 0.45, 0.12, 0.25); inner.add(foot);
+  }
+  const mouth = mesh(new THREE.TorusGeometry(0.12, 0.035, 4, 8, Math.PI), mat(0x2a1f3d), { cast: false });
+  mouth.rotation.z = Math.PI; mouth.position.set(0, 0.88, 0.95); inner.add(mouth);
+
+  // arka özellik (her nadirlikte)
+  if (el === 'fire') {
+    const f1 = mesh(new THREE.ConeGeometry(0.3, 0.9, 5), mat(0xff6a00, { emissive: 0xff4400, emissiveIntensity: 0.5 }));
+    f1.position.set(0, 0.9, -1.05); f1.rotation.x = -1.1; inner.add(f1);
+    const f2 = mesh(new THREE.ConeGeometry(0.16, 0.55, 5), mat(0xffe066, { emissive: 0xffc400, emissiveIntensity: 0.6 }));
+    f2.position.set(0, 0.95, -1.1); f2.rotation.x = -1.1; inner.add(f2);
+  } else if (el === 'water') {
+    const fin = mesh(new THREE.ConeGeometry(0.45, 0.8, 4), mat(0xbfe9ff));
+    fin.scale.set(1, 1, 0.25); fin.rotation.x = -0.5; fin.position.set(0, 1.75, -0.45); inner.add(fin);
+  } else {
+    const stick = mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.7, 4), mat(0xffffff));
+    stick.rotation.x = -1.0; stick.position.set(0, 0.75, -1.1); inner.add(stick);
+    const pop = mesh(new THREE.TorusGeometry(0.2, 0.09, 5, 10), mat(0xff5fa8));
+    pop.position.set(0, 0.5, -1.45); inner.add(pop);
+  }
+  // baş özelliği / taç
+  if (rar === 'legendary') {
+    const crown = new THREE.Group();
+    const ring = mesh(new THREE.CylinderGeometry(0.42, 0.45, 0.22, 8, 1, true), mat(0xffd23f, { metalness: 0.5, roughness: 0.4, side: THREE.DoubleSide }));
+    crown.add(ring);
+    for (let i = 0; i < 5; i++) {
+      const a = i / 5 * Math.PI * 2;
+      const sp = mesh(new THREE.ConeGeometry(0.1, 0.28, 4), mat(0xffd23f, { metalness: 0.5, roughness: 0.4 }));
+      sp.position.set(Math.cos(a) * 0.42, 0.22, Math.sin(a) * 0.42); crown.add(sp);
+      const gem = mesh(new THREE.OctahedronGeometry(0.06), mat(0xff3d71));
+      gem.position.set(Math.cos(a) * 0.46, 0.02, Math.sin(a) * 0.46); crown.add(gem);
+    }
+    crown.position.y = 1.95; crown.rotation.z = 0.15; inner.add(crown);
+  } else if (el === 'fire') {
+    const tuft = mesh(new THREE.ConeGeometry(0.22, 0.55, 5), mat(0xffa000, { emissive: 0xff6a00, emissiveIntensity: 0.5 }));
+    tuft.position.set(0, 2.05, 0); inner.add(tuft);
+  } else if (el === 'water') {
+    const drop = mesh(new THREE.SphereGeometry(0.18, 6, 5), mat(0xe0f6ff)); drop.scale.y = 1.4;
+    drop.position.set(0, 2.05, 0.1); inner.add(drop);
+  } else {
+    const ant = mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.5, 4), mat(0xffffff)); ant.position.set(0, 2.05, 0); inner.add(ant);
+    const ball = mesh(new THREE.IcosahedronGeometry(0.16, 0), mat(0xfff06e)); ball.position.set(0, 2.35, 0); inner.add(ball);
+  }
+  // nadir ve efsanevi: kanatçıklar
+  if (rar !== 'common') {
+    for (const sx of [-1, 1]) {
+      const w = mesh(new THREE.SphereGeometry(0.4, 6, 4), mat(rar === 'legendary' ? 0xfff3b0 : 0xffffff));
+      w.scale.set(0.25, 0.7, 0.55); w.position.set(sx * 1.0, 1.25, -0.25); w.rotation.z = sx * -0.5;
+      w.userData.wing = sx; inner.add(w);
+    }
+  }
+  const size = { common: 0.46, rare: 0.55, legendary: 0.66 }[rar];
+  g.userData = { inner, size, rar };
+  g.scale.setScalar(0.01);
+  return g;
+}
+
+// ====================== tarla & kuluçka görselleri ======================
+const fieldViews = [];   // {group, plant, egg, eggKey}
+const incViews = [];     // {group, eggHolder, eggKey}
+const ghostField = new THREE.Group();
+const ghostInc = new THREE.Group();
+scene.add(ghostField, ghostInc);
+{
+  const gm = new THREE.MeshStandardMaterial({ color: 0x52c46b, transparent: true, opacity: 0.35 });
+  const b = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.12, 1.6), gm); b.position.y = 0.06; ghostField.add(b);
+  const gi = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.45, 0.3, 8), gm); gi.position.y = 0.15; ghostInc.add(gi);
+  ghostField.userData.click = () => doBuyField();
+  ghostInc.userData.click = () => doBuyIncubator();
+}
+
+function makeFieldView(i) {
+  const g = new THREE.Group();
+  const soil = mesh(new THREE.BoxGeometry(1.6, 0.25, 1.6), mat(0x8a5a3b), { receive: true });
+  soil.position.y = 0.12; g.add(soil);
+  for (let r = -1; r <= 1; r++) {
+    const row = mesh(new THREE.BoxGeometry(1.4, 0.1, 0.22), mat(0x6e4529), { receive: true });
+    row.position.set(0, 0.27, r * 0.45); g.add(row);
+  }
+  const border = mesh(new THREE.BoxGeometry(1.8, 0.14, 1.8), mat(0xd9b27a), { receive: true });
+  border.position.y = 0.04; g.add(border);
+  const plant = new THREE.Group(); plant.position.y = 0.3; g.add(plant);
+  const p = SLOT_POS[i]; g.position.set(p.x, 0, p.y);
+  g.userData.click = () => onFieldClick(i);
+  g.traverse(o => o.userData.click = g.userData.click);
+  scene.add(g);
+  return { group: g, plant, plantKey: null, egg: null };
+}
+function buildPlant(view, seedId, element) {
+  view.plant.clear();
+  const stem = mesh(new THREE.CylinderGeometry(0.06, 0.08, 1, 5), mat(0x3fa65a)); stem.position.y = 0.5; view.plant.add(stem);
+  for (const sx of [-1, 1]) {
+    const leaf = mesh(new THREE.SphereGeometry(0.25, 5, 3), mat(0x56d17a));
+    leaf.scale.set(1, 0.3, 0.55); leaf.position.set(sx * 0.25, 0.35, 0); leaf.rotation.z = sx * 0.5; view.plant.add(leaf);
+  }
+  const bud = new THREE.Group(); bud.position.y = 1.05;
+  for (let k = 0; k < 6; k++) {
+    const a = k / 6 * Math.PI * 2;
+    const pet = mesh(new THREE.SphereGeometry(0.16, 5, 3), mat(FLOWER[seedId]));
+    pet.scale.set(1, 0.4, 0.6); pet.position.set(Math.cos(a) * 0.2, 0, Math.sin(a) * 0.2); bud.add(pet);
+  }
+  const center = mesh(new THREE.IcosahedronGeometry(0.12, 0), mat(EGG_COLORS[element])); bud.add(center);
+  view.plant.add(bud);
+  const egg = makeEgg(element, seedId, 0.9); egg.position.y = 1.5; egg.visible = false;
+  view.plant.add(egg); view.egg = egg;
+  view.plant.traverse(o => o.userData.click = view.group.userData.click);
+}
+function makeIncView(i) {
+  const g = new THREE.Group();
+  const base = mesh(new THREE.CylinderGeometry(0.42, 0.5, 0.35, 8), mat(0xb88cff)); base.position.y = 0.18; g.add(base);
+  const ring = mesh(new THREE.TorusGeometry(0.4, 0.06, 4, 10), mat(0xffd23f)); ring.rotation.x = Math.PI / 2; ring.position.y = 0.36; g.add(ring);
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(0.4, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2),
+    new THREE.MeshStandardMaterial({ color: 0xdff6ff, transparent: true, opacity: 0.35, roughness: 0.1, flatShading: true }));
+  dome.position.y = 0.36; g.add(dome);
+  const knob = mesh(new THREE.IcosahedronGeometry(0.08, 0), mat(0xff6fae)); knob.position.y = 0.8; g.add(knob);
+  const holder = new THREE.Group(); holder.position.y = 0.55; g.add(holder);
+  const p = INC_POS(i); g.position.set(p.x, 0, p.y);
+  g.userData.click = () => onIncClick(i);
+  g.traverse(o => o.userData.click = g.userData.click);
+  scene.add(g);
+  return { group: g, holder, eggKey: null };
+}
+
+// ====================== yaratık görselleri ======================
+const creatureViews = new Map(); // id -> {obj, target, speed, phase}
+function syncCreatures(dt, t) {
+  const R = ISLAND_R[game.s.islandLevel] * islandScale - 0.8;
+  const alive = new Set();
+  for (const c of game.s.creatures) {
+    alive.add(c.id);
+    let v = creatureViews.get(c.id);
+    if (!v) {
+      const obj = makeCreature(c.kind);
+      const spawn = pendingSpawn.get(c.id);
+      if (spawn) { obj.position.set(spawn.x, 0, spawn.y); pendingSpawn.delete(c.id); burst(obj.position.clone().setY(0.8), CREATURE_COLORS[c.kind]); }
+      else { const a = Math.random() * 6.28, r = 2 + Math.random() * (R - 2); obj.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); }
+      scene.add(obj);
+      const cid = c.id;
+      obj.traverse(o => { o.userData.click = () => petCreature(cid); });
+      v = { obj, target: new THREE.Vector3(), speed: 0.7 + Math.random() * 0.6, phase: Math.random() * 6, wait: 0, grow: 0, jump: 0 };
+      pickTarget(v, R);
+      creatureViews.set(c.id, v);
+    }
+    // büyüme animasyonu
+    v.grow = Math.min(1, v.grow + dt * 2.5);
+    const ease = 1 + Math.sin(v.grow * Math.PI) * 0.3 * (1 - v.grow);
+    v.obj.scale.setScalar(v.obj.userData.size * v.grow * ease);
+    // dolaşma
+    const pos = v.obj.position;
+    const to = v.target.clone().sub(pos); to.y = 0;
+    const d = to.length();
+    const inner = v.obj.userData.inner;
+    if (v.jump > 0) {
+      v.jump = Math.max(0, v.jump - dt * 1.6);
+      inner.position.y = Math.sin((1 - v.jump) * Math.PI) * 1.6;
+      inner.rotation.y = (1 - v.jump) * Math.PI * 2;
+    } else if (v.wait > 0) {
+      v.wait -= dt; inner.position.y = 0; inner.rotation.y = 0;
+      inner.rotation.z = Math.sin(t * 3 + v.phase) * 0.06;
+    } else if (d < 0.15) {
+      v.wait = 0.5 + Math.random() * 2.5; pickTarget(v, R);
+    } else {
+      to.normalize();
+      pos.addScaledVector(to, Math.min(d, v.speed * dt));
+      const targetRot = Math.atan2(to.x, to.z);
+      let diff = targetRot - v.obj.rotation.y; diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+      v.obj.rotation.y += diff * Math.min(1, dt * 6);
+      inner.position.y = Math.abs(Math.sin(t * 8 + v.phase)) * 0.45;
+      inner.rotation.z = 0;
+    }
+    if (pos.length() > R) pos.setLength(R);
+    inner.children.forEach(ch => { if (ch.userData.wing) ch.rotation.z = ch.userData.wing * (-0.5 + Math.sin(t * 12 + v.phase) * 0.35); });
+  }
+  for (const [id, v] of creatureViews) if (!alive.has(id)) { burst(v.obj.position.clone().setY(0.6), 0xffffff); scene.remove(v.obj); creatureViews.delete(id); }
+}
+function pickTarget(v, R) {
+  const a = Math.random() * Math.PI * 2, r = 2.0 + Math.random() * Math.max(0.5, R - 2.0);
+  v.target.set(Math.cos(a) * r, 0, Math.sin(a) * r);
+}
+const pendingSpawn = new Map();
+
+// ====================== parçacık efekti ======================
+const particles = [];
+function burst(pos, color, n = 14) {
+  for (let i = 0; i < n; i++) {
+    const p = mesh(new THREE.OctahedronGeometry(0.09), mat(color, { emissive: color, emissiveIntensity: 0.6 }), { cast: false });
+    p.position.copy(pos);
+    const v = new THREE.Vector3((Math.random() - .5) * 4, 2 + Math.random() * 3, (Math.random() - .5) * 4);
+    scene.add(p); particles.push({ p, v, life: 1 });
+  }
+}
+function updateParticles(dt) {
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const q = particles[i];
+    q.life -= dt * 1.4; q.v.y -= 9 * dt;
+    q.p.position.addScaledVector(q.v, dt); q.p.rotation.x += dt * 6;
+    q.p.scale.setScalar(Math.max(0.01, q.life));
+    if (q.life <= 0) { scene.remove(q.p); q.p.geometry.dispose(); particles.splice(i, 1); }
+  }
+}
+
+// ====================== HTML etiketleri ======================
+const labelsEl = document.getElementById('labels');
+const labels = new Map();
+function setLabel(key, worldPos, html, cls, onClick) {
+  let l = labels.get(key);
+  if (!l) {
+    const el = document.createElement('div');
+    el.className = 'tag';
+    el.addEventListener('click', e => { e.stopPropagation(); l.onClick && l.onClick(); });
+    labelsEl.appendChild(el);
+    l = { el, html: '', cls: '' };
+    labels.set(key, l);
+  }
+  l.onClick = onClick; l.used = true;
+  if (l.html !== html) { l.el.innerHTML = html; l.html = html; }
+  if (l.cls !== cls) { l.el.className = 'tag ' + cls; l.cls = cls; }
+  const v = worldPos.clone().project(camera);
+  const hidden = v.z > 1;
+  l.el.style.display = hidden ? 'none' : '';
+  l.el.style.left = ((v.x + 1) / 2 * innerWidth) + 'px';
+  l.el.style.top = ((1 - v.y) / 2 * innerHeight) + 'px';
+  // yakındaki etiket üstte; hazır yumurtalar her zaman en üstte
+  l.el.style.zIndex = Math.round((1 - v.z) * 10000) + (cls === 'ready' ? 1000 : 0);
+}
+function sweepLabels() {
+  for (const [k, l] of labels) { if (!l.used) { l.el.remove(); labels.delete(k); } else l.used = false; }
+}
+const fmtS = s => `${Math.ceil(s)} sn`;
+const fmtN = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e4 ? (n / 1e3).toFixed(1) + 'B' : Math.floor(n).toLocaleString('tr-TR');
+
+function updateWorld(dt, t) {
+  const s = game.s;
+  if (islandLevelBuilt !== s.islandLevel) {
+    buildIsland(s.islandLevel);
+    if (islandLevelBuilt >= 0) islandScale = 0.85;
+  }
+  islandScale += (1 - islandScale) * Math.min(1, dt * 3);
+  islandGroup.scale.setScalar(islandScale);
+  islandGroup.children.forEach(o => { if (o.userData.float !== undefined) o.position.y += Math.sin(t + o.userData.float) * 0.002; });
+  islandGroup.position.y = Math.sin(t * 0.6) * 0.06;
+
+  // tarlalar
+  while (fieldViews.length < s.fields.length) fieldViews.push(makeFieldView(fieldViews.length));
+  s.fields.forEach((f, i) => {
+    const v = fieldViews[i];
+    const top = v.group.position.clone().setY(1.0);
+    if (!f.seed) {
+      if (v.plantKey) { v.plant.clear(); v.plantKey = null; v.egg = null; }
+      if (s.creatures.length) setLabel('f' + i, top, '🌱', 'idle mini', () => onFieldClick(i));
+      else setLabel('f' + i, top, '🌱 Tohum ek', 'idle', () => onFieldClick(i));
+      return;
+    }
+    const key = f.seed + f.element;
+    if (v.plantKey !== key) { buildPlant(v, f.seed, f.element); v.plantKey = key; }
+    const need = SEEDS[f.seed].growTime;
+    const p = Math.min(1, f.elapsed / need);
+    v.plant.scale.setScalar(0.15 + 0.85 * p);
+    v.plant.rotation.z = Math.sin(t * 2 + i) * 0.05;
+    const ready = p >= 1;
+    v.egg.visible = ready;
+    if (ready) { v.egg.position.y = 1.5 + Math.sin(t * 4) * 0.08; v.egg.rotation.y += dt * 2; }
+    const tp = v.group.position.clone().setY(ready ? 2.6 : 0.6 + 1.6 * p + 0.4);
+    if (ready) setLabel('f' + i, tp, s.stats.hatched ? '🥚!' : '🥚 Topla!', 'ready', () => onFieldClick(i));
+    else setLabel('f' + i, v.group.position.clone().setY(0.55), `<div class="bar"><i style="width:${p * 100}%"></i></div>`, 'mini bare', () => onFieldClick(i));
+  });
+  // satın alınabilir tarla yeri
+  ghostField.visible = game.canAddField();
+  if (ghostField.visible) {
+    const p = SLOT_POS[s.fields.length];
+    ghostField.position.set(p.x, 0, p.y);
+    const c = game.fieldCost();
+    setLabel('gf', ghostField.position.clone().setY(0.5), `+ ${fmtN(c)}🪙`, 'buy mini', doBuyField);
+  }
+
+  // kuluçka makineleri
+  while (incViews.length < s.incubators.length) incViews.push(makeIncView(incViews.length));
+  s.incubators.forEach((inc, i) => {
+    const v = incViews[i];
+    const pos = v.group.position.clone().setY(1.25);
+    if (!inc.egg) {
+      if (v.eggKey) { v.holder.clear(); v.eggKey = null; }
+      if (s.eggs.length) setLabel('i' + i, pos, '🥚➜', 'idle mini', () => onIncClick(i));
+      return;
+    }
+    const key = inc.egg.id;
+    if (v.eggKey !== key) { v.holder.clear(); v.holder.add(makeEgg(inc.egg.element, inc.egg.tier, 0.75)); v.eggKey = key; }
+    const need = SEEDS[inc.egg.tier].hatchTime;
+    const p = Math.min(1, inc.elapsed / need);
+    v.holder.rotation.z = Math.sin(t * (6 + p * 14)) * (0.05 + p * 0.25);
+    if (p >= 1 && game.creatureCapFull()) setLabel('i' + i, pos, '🏝️ Ada dolu!', 'blocked', () => openModal('shop'));
+    else setLabel('i' + i, v.group.position.clone().setY(1.0), `<div class="bar"><i style="width:${p * 100}%"></i></div>`, 'mini bare', () => onIncClick(i));
+  });
+  ghostInc.visible = game.canAddIncubator();
+  if (ghostInc.visible) {
+    const p = INC_POS(s.incubators.length);
+    ghostInc.position.set(p.x, 0, p.y);
+    setLabel('gi', ghostInc.position.clone().setY(0.6), `+🐣 ${fmtN(game.incubatorCost())}🪙`, 'buy mini', doBuyIncubator);
+  }
+  updateStar(dt, t);
+  sweepLabels();
+
+  for (const c of clouds) {
+    c.userData.a += c.userData.speed * dt;
+    c.position.x = Math.cos(c.userData.a) * c.userData.r;
+    c.position.z = Math.sin(c.userData.a) * c.userData.r;
+  }
+  // dikey telefon ekranında adanın tamamı görünsün diye kamera uzaklaşır
+  const wantDist = (15 + s.islandLevel * 2.5) * Math.max(1, 0.8 / camera.aspect);
+  const curDist = camera.position.distanceTo(controls.target);
+  if (!userZoomed && Math.abs(curDist - wantDist) > 0.05) {
+    const dir = camera.position.clone().sub(controls.target).normalize();
+    camera.position.copy(controls.target).addScaledVector(dir, curDist + (wantDist - curDist) * Math.min(1, dt * 2));
+  }
+}
+let userZoomed = false;
+canvas.addEventListener('wheel', () => { userZoomed = true; }, { passive: true });
+canvas.addEventListener('touchstart', e => { if (e.touches.length > 1) userZoomed = true; }, { passive: true });
+
+// ====================== eylemler ======================
+function toast(text, cls = '') {
+  const el = document.createElement('div');
+  el.className = 'toast ' + cls; el.textContent = text;
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(() => el.remove(), 3200);
+}
+let selectedField = 0;
+function onFieldClick(i) {
+  const f = game.s.fields[i];
+  if (!f.seed) { selectedField = i; openModal('seeds'); return; }
+  if (!game.isFieldReady(i)) { sound.play('tired'); }
+  if (game.isFieldReady(i)) {
+    const r = game.harvest(i);
+    if (r.ok) {
+      sound.play('harvest');
+      burst(fieldViews[i].group.position.clone().setY(1.6), EGG_COLORS[r.egg.element]);
+      // boş kuluçka varsa otomatik koy — küçük oyuncular için kolaylık
+      const free = game.s.incubators.findIndex(x => !x.egg);
+      if (free >= 0) { game.incubate(r.egg.id, free); toast(`${ELEMENT_INFO[r.egg.element].emoji} ${ELEMENT_INFO[r.egg.element].name} yumurtası kuluçkaya kondu!`); }
+      else toast(`${ELEMENT_INFO[r.egg.element].emoji} ${ELEMENT_INFO[r.egg.element].name} yumurtası çantada!`);
+      save();
+    }
+  } else toast('⏳ Bitki hâlâ büyüyor…');
+}
+function onIncClick(i) {
+  const inc = game.s.incubators[i];
+  if (inc.egg) { toast('🥚 Yumurta ısınıyor, az kaldı!'); return; }
+  if (!game.s.eggs.length) { toast('Önce tarladan yumurta topla! 🌱'); return; }
+  const rank = { moon: 2, star: 1, basic: 0 };
+  const best = [...game.s.eggs].sort((a, b) => rank[b.tier] - rank[a.tier])[0];
+  game.incubate(best.id, i); sound.play('plant'); save();
+}
+function floatText(worldPos, text, cls = 'coin') {
+  const p = worldPos.clone().project(camera);
+  const el = document.createElement('div'); el.className = cls; el.textContent = text;
+  el.style.left = ((p.x + 1) / 2 * innerWidth) + 'px'; el.style.top = ((1 - p.y) / 2 * innerHeight) + 'px';
+  labelsEl.appendChild(el); setTimeout(() => el.remove(), 1300);
+}
+function petCreature(id) {
+  const v = creatureViews.get(id); if (!v) return;
+  const r = game.petCreature(id);
+  const top = v.obj.position.clone().setY(1.6);
+  if (!r.ok) { sound.play('tired'); floatText(top, '💤', 'heart'); return; }
+  v.jump = 1; v.wait = 0.6;
+  sound.play('pet'); setTimeout(() => sound.play('coin'), 180);
+  for (let k = 0; k < 3; k++) setTimeout(() => floatText(top.clone().add(new THREE.Vector3((Math.random() - .5) * 0.8, 0, 0)), ['💖', '💕', '✨'][k], 'heart'), k * 110);
+  floatText(v.obj.position.clone().setY(2.2), `+${r.reward}🪙`);
+  burst(top, 0xff8fc8, 8);
+  save();
+}
+function catchStar() {
+  if (!game.s.star.active) return;
+  const pos = starObj.position.clone();
+  const r = game.catchStar();
+  if (!r.ok) return;
+  sound.play('star'); setTimeout(() => sound.play('coin'), 300);
+  burst(pos, 0xffd23f, 30);
+  floatText(pos.clone().add(new THREE.Vector3(0, 1, 0)), `+${fmtN(r.reward)}🪙`);
+  toast(`🌠 Yıldızı yakaladın! +${fmtN(r.reward)} altın`, 'legendary');
+  save();
+}
+// ---------- açılır pencereler: çevrimdışı, günlük hediye ----------
+const popupQueue = [];
+let popupOpen = false;
+function showPopup(html) { popupQueue.push(html); if (!popupOpen) nextPopup(); }
+function nextPopup() {
+  const html = popupQueue.shift();
+  const bg = document.getElementById('m-popup');
+  if (!html) { popupOpen = false; bg.classList.remove('open'); return; }
+  popupOpen = true;
+  document.getElementById('popupBody').innerHTML = html;
+  bg.classList.add('open');
+  sound.play('open');
+}
+const dayStr = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+const today = () => dayStr(new Date());
+const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dayStr(d); };
+function offerDaily() {
+  if (!game.dailyAvailable(today())) return;
+  const { streak, reward } = game.dailyPreview(today(), yesterday());
+  const boxes = Array.from({ length: 7 }, (_, i) => `<span class="${i < streak ? 'on' : ''}">${i + 1}</span>`).join('');
+  showPopup(`<div class="popup-em">🎁</div><div class="popup-t">Günlük Hediye!</div>
+    <div class="popup-d">Her gün gel, hediyen büyüsün! Seri: ${streak}. gün 🔥</div><div class="streak">${boxes}</div>
+    <button class="act" data-act="daily">Al: +${fmtN(reward)} 🪙</button>`);
+}
+function showWelcome() {
+  if (offlineReward > 0) {
+    const mins = Math.round(Math.min(offlineSecs, OFFLINE.maxSecs) / 60);
+    showPopup(`<div class="popup-em">🌙</div><div class="popup-t">Tekrar hoş geldin!</div>
+      <div class="popup-d">Sen yokken (${mins} dk) yaratıkların senin için altın topladı:</div>
+      <div class="popup-t">+${fmtN(offlineReward)} 🪙</div><button class="act" data-act="popupClose">Harika! 🎉</button>`);
+  }
+  offerDaily();
+}
+// ---------- yeni yaratık tanıtım kartı ----------
+const revealQueue = [];
+let revealTimer = null;
+function showReveal(creature, isNew) { revealQueue.push({ creature, isNew }); if (!revealTimer) nextReveal(); }
+function nextReveal() {
+  const bg = document.getElementById('reveal');
+  const item = revealQueue.shift();
+  if (!item) { bg.classList.remove('open'); revealTimer = null; return; }
+  const { creature: c, isNew } = item;
+  const ri = RARITY_INFO[c.rarity];
+  const card = document.getElementById('revealCard');
+  card.className = 'reveal-card ' + c.rarity;
+  card.innerHTML = `${c.rarity !== 'common' ? '<div class="rays"></div>' : ''}
+    ${isNew ? '<div class="new">✨ YENİ YARATIK! ✨</div>' : '<div class="new" style="background:#9b6bff">Bir tane daha!</div>'}
+    <div class="blob bigblob" style="background:${hex(CREATURE_COLORS[c.kind])}">${c.rarity === 'legendary' ? '👑' : ELEMENT_INFO[c.element].emoji}</div>
+    <h3>${CREATURES[c.kind].name}</h3>
+    <div class="rr r-${c.rarity}">${ri.name} · +${ri.income} 🪙/sn</div>
+    <div class="d" style="margin-top:10px;color:#9a8bb5">Devam etmek için dokun</div>`;
+  bg.classList.add('open');
+  sound.play(c.rarity === 'legendary' ? 'legendary' : c.rarity === 'rare' ? 'rare' : 'hatch');
+  if (c.rarity === 'legendary') shake = 0.6;
+  revealTimer = setTimeout(nextReveal, c.rarity === 'legendary' ? 4500 : 3000);
+}
+document.getElementById('reveal').addEventListener('click', () => { clearTimeout(revealTimer); nextReveal(); });
+let shake = 0;
+function doBuyField() { const r = game.buyField(); toast(r.ok ? '🌾 Yeni tarla açıldı!' : '🪙 ' + r.reason); sound.play(r.ok ? 'coin' : 'error'); if (r.ok) save(); }
+function doBuyIncubator() { const r = game.buyIncubator(); toast(r.ok ? '🐣 Yeni kuluçka makinesi!' : '🪙 ' + r.reason); sound.play(r.ok ? 'coin' : 'error'); if (r.ok) save(); }
+
+function handleEvents() {
+  for (const e of game.events.splice(0)) {
+    if (e.type === 'hatch') {
+      const inc = incViews.find(v => v.eggKey !== null && !game.s.incubators[incViews.indexOf(v)].egg);
+      if (inc) pendingSpawn.set(e.creature.id, new THREE.Vector2(inc.group.position.x, inc.group.position.z));
+      const c = CREATURES[e.creature.kind], ri = RARITY_INFO[e.creature.rarity];
+      sound.play('crack');
+      if (e.isNew || e.creature.rarity !== 'common') showReveal(e.creature, e.isNew);
+      else { toast(`🎉 ${c.name} çıktı! +${ri.income}/sn`); sound.play('hatch'); }
+    } else if (e.type === 'gift') {
+      toast('🧚 Peri sana hediye yumurta getirdi!', 'rare'); sound.play('rare');
+    } else if (e.type === 'expand') {
+      toast(`🏝️ Ada büyüdü! Seviye ${e.level}`, 'legendary'); sound.play('expand'); shake = 0.5;
+      const unlocked = SEED_ORDER.find(id => SEEDS[id].unlock === e.level);
+      if (unlocked) setTimeout(() => toast(`${SEEDS[unlocked].emoji} Yeni tohum açıldı: ${SEEDS[unlocked].name}!`, 'rare'), 700);
+      burst(new THREE.Vector3(0, 1, 0), 0xffd23f, 40);
+    } else if (e.type === 'monument') {
+      toast(`${e.monument.emoji} ${e.monument.name} dikildi! Gelir ×${e.mult.toFixed(1)}`, 'legendary'); sound.play('legendary');
+      const p = MONU_POS(e.index); burst(new THREE.Vector3(p.x, 2, p.y), 0xffd23f, 40);
+      if (game.s.monuments === MONUMENTS.length) setTimeout(() => toast('👑 Adan artık bir EFSANE!', 'legendary'), 900);
+    } else if (e.type === 'starSpawn') {
+      sound.play('starSpawn');
+    } else if (e.type === 'release') {
+      toast(`🕊️ ${CREATURES[e.creature.kind].name} özgürce uçtu gitti`);
+    }
+  }
+}
+
+// ====================== modallar ======================
+let openName = null, lastModalHtml = '';
+const modalIds = { seeds: 'm-seeds', eggs: 'm-eggs', shop: 'm-shop', book: 'm-book', quests: 'm-quests' };
+function openModal(name) {
+  closeModal();
+  openName = name; lastModalHtml = ''; sound.play('open');
+  document.getElementById(modalIds[name]).classList.add('open');
+  renderModal();
+}
+function closeModal() {
+  if (openName) { document.getElementById(modalIds[openName]).classList.remove('open'); sound.play('close'); }
+  openName = null;
+}
+document.querySelectorAll('.modal-bg').forEach(bg => bg.addEventListener('click', e => { if (e.target === bg || e.target.classList.contains('close')) closeModal(); }));
+document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openModal(b.dataset.open)));
+// ses düğmeleri
+const musicBtn = document.getElementById('musicBtn'), sfxBtn = document.getElementById('sfxBtn');
+const syncSoundBtns = () => { musicBtn.classList.toggle('off', !sound.musicOn); sfxBtn.textContent = sound.sfxOn ? '🔊' : '🔇'; };
+musicBtn.addEventListener('click', () => { sound.unlock(); sound.toggleMusic(); syncSoundBtns(); });
+sfxBtn.addEventListener('click', () => { sound.unlock(); sound.toggleSfx(); sound.play('click'); syncSoundBtns(); });
+syncSoundBtns();
+// her dokunuşta ses motorunu uyandır (tarayıcı kuralı)
+addEventListener('pointerdown', () => sound.unlock(), { once: false, passive: true });
+addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+function pct(x) { return Math.round(x * 100); }
+function renderModal() {
+  if (!openName) return;
+  const s = game.s;
+  let html = '';
+  if (openName === 'seeds') {
+    html = SEED_ORDER.map(id => {
+      const sd = SEEDS[id];
+      const locked = !game.seedUnlocked(id);
+      const afford = s.gold >= sd.cost;
+      return `<div class="card ${locked ? 'locked' : ''}">
+        <div class="em">${locked ? '🔒' : sd.emoji}</div><div class="t">${sd.name}</div>
+        <div class="d">⏱ ${sd.growTime} sn büyür · 🐣 ${sd.hatchTime} sn kuluçka</div>
+        <div class="d">Sıradan %${pct(sd.odds[0])} · <b class="r-rare">Nadir %${pct(sd.odds[1])}</b> · <b class="r-legendary">Efsanevi %${pct(sd.odds[2])}</b></div>
+        <button class="act" data-act="plant" data-seed="${id}" ${locked || !afford ? 'disabled' : ''}>${locked ? `Ada Sv.${sd.unlock} gerekli` : `Ek — ${sd.cost} 🪙`}</button>
+      </div>`;
+    }).join('');
+  } else if (openName === 'eggs') {
+    const free = s.incubators.some(i => !i.egg);
+    html = s.eggs.length ? s.eggs.map(e => `<div class="card">
+        <div class="blob" style="background:${hex(EGG_COLORS[e.element])};border-radius:50% 50% 45% 45%/60% 60% 40% 40%">${ELEMENT_INFO[e.element].emoji}</div>
+        <div class="t">${ELEMENT_INFO[e.element].name} Yumurtası</div>
+        <div class="d">${SEEDS[e.tier].emoji} ${SEEDS[e.tier].name.replace(' Tohumu', '')}${e.gift ? ' · 🧚 Hediye' : ''}</div>
+        <button class="act" data-act="incubate" data-egg="${e.id}" ${free ? '' : 'disabled'}>${free ? '🐣 Kuluçkaya koy' : 'Makineler dolu'}</button>
+        ${e.gift ? '' : `<button class="act alt" data-act="sell" data-egg="${e.id}">Sat — ${SEEDS[e.tier].sell} 🪙</button>`}
+      </div>`).join('') : '<div class="empty">Hiç yumurtan yok. Tarlaya tohum ek, büyüyünce topla! 🌱</div>';
+  } else if (openName === 'shop') {
+    const L = s.islandLevel;
+    const cards = [];
+    if (L < MAX_LEVEL) {
+      const nx = ISLAND_LEVELS[L + 1], c = game.expandCost();
+      const unlock = SEED_ORDER.find(id => SEEDS[id].unlock === L + 1);
+      cards.push(`<div class="card"><div class="em">🏝️</div><div class="t">Adayı Büyüt → Sv.${L + 1}</div>
+        <div class="d">Tarla yeri ${nx.maxFields} · Kuluçka yeri ${nx.maxIncubators} · ${nx.creatureCap} yaratık${unlock ? `<br>Yeni tohum: ${SEEDS[unlock].emoji} ${SEEDS[unlock].name}` : ''}</div>
+        <button class="act" data-act="expand" ${s.gold >= c ? '' : 'disabled'}>${fmtN(c)} 🪙</button></div>`);
+    } else if (game.canBuyMonument()) {
+      const m = MONUMENTS[s.monuments], c = game.monumentCost();
+      cards.push(`<div class="card"><div class="em">${m.emoji}</div><div class="t">Altın Anıt ${s.monuments + 1}/${MONUMENTS.length}: ${m.name}</div>
+        <div class="d">Tüm gelir +%${Math.round(MONUMENT_BONUS * 100)} (şu an ×${game.incomeMultiplier().toFixed(1)})</div>
+        <button class="act" data-act="monument" ${s.gold >= c ? '' : 'disabled'}>${fmtN(c)} 🪙</button></div>`);
+    } else cards.push(`<div class="card"><div class="em">👑</div><div class="t">Ada efsane oldu!</div><div class="d">Tüm anıtlar dikildi · Gelir ×${game.incomeMultiplier().toFixed(1)}</div></div>`);
+    cards.push(`<div class="card"><div class="em">🌾</div><div class="t">Yeni Tarla</div><div class="d">${s.fields.length}/${game.level.maxFields} tarla</div>
+      <button class="act" data-act="field" ${game.canAddField() && s.gold >= game.fieldCost() ? '' : 'disabled'}>${game.canAddField() ? fmtN(game.fieldCost()) + ' 🪙' : 'Adayı büyüt'}</button></div>`);
+    cards.push(`<div class="card"><div class="em">🐣</div><div class="t">Kuluçka Makinesi</div><div class="d">${s.incubators.length}/${game.level.maxIncubators} makine</div>
+      <button class="act" data-act="inc" ${game.canAddIncubator() && s.gold >= game.incubatorCost() ? '' : 'disabled'}>${game.canAddIncubator() ? fmtN(game.incubatorCost()) + ' 🪙' : 'Adayı büyüt'}</button></div>`);
+    if (game.creatureCapFull()) cards.push(`<div class="card"><div class="em">🕊️</div><div class="t">Yer Aç</div><div class="d">En az kazandıran yaratığı serbest bırak (altın vermez)</div>
+      <button class="act alt" data-act="release">Serbest bırak</button></div>`);
+    cards.push(`<div class="card"><div class="em">🔄</div><div class="t">Baştan Başla</div><div class="d">Tüm ilerleme silinir</div><button class="act red" data-act="reset">Sıfırla</button></div>`);
+    html = cards.join('');
+  } else if (openName === 'quests') {
+    const done = Object.keys(s.questsClaimed).length;
+    const list = game.activeQuests();
+    html = `<div class="d" style="text-align:center;margin-bottom:12px;font-weight:800">Tamamlanan: ${done}/${QUESTS.length} 🏅</div>` +
+      (list.length ? list.map(q => {
+        const prog = Math.min(game.questProgress(q), q.target), fin = prog >= q.target;
+        return `<div class="quest ${fin ? 'done' : ''}"><div class="qe">${q.emoji}</div>
+          <div class="qt">${q.text}<div class="d">${prog}/${q.target} · Ödül: ${fmtN(q.reward)} 🪙</div><div class="qbar"><i style="width:${prog / q.target * 100}%"></i></div></div>
+          <button class="act" data-act="claim" data-q="${q.id}" ${fin ? '' : 'disabled'}>${fin ? 'Ödülü al!' : '…'}</button></div>`;
+      }).join('') : '<div class="empty">🏆 Tüm görevleri bitirdin! Sen bir ada efsanesisin!</div>');
+  } else if (openName === 'book') {
+    html = ELEMENTS.flatMap(el => RARITIES.map(r => {
+      const kind = `${el}-${r}`, n = s.discovered[kind] || 0, owned = s.creatures.filter(c => c.kind === kind).length;
+      if (!n) return `<div class="card"><div class="blob unknown">?</div><div class="t">???</div><div class="d">${ELEMENT_INFO[el].emoji} · <span class="r-${r}">${RARITY_INFO[r].name}</span></div></div>`;
+      return `<div class="card"><div class="blob" style="background:${hex(CREATURE_COLORS[kind])}">${r === 'legendary' ? '👑' : ELEMENT_INFO[el].emoji}</div>
+        <div class="t">${CREATURES[kind].name}</div><div class="d"><b class="r-${r}">${RARITY_INFO[r].name}</b> · +${RARITY_INFO[r].income}/sn</div>
+        <div class="d">Adada: ${owned} · Toplam çıkan: ${n}</div></div>`;
+    })).join('');
+  }
+  if (html !== lastModalHtml) {
+    document.getElementById({ seeds: 'seedCards', eggs: 'eggCards', shop: 'shopCards', book: 'bookCards', quests: 'questCards' }[openName]).innerHTML = html;
+    lastModalHtml = html;
+  }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b || b.disabled) return;
+  const a = b.dataset.act;
+  let r = { ok: true };
+  sound.play('click');
+  if (a === 'plant') { r = game.plant(selectedField, b.dataset.seed); if (r.ok) { closeModal(); sound.play('plant'); burst(fieldViews[selectedField].group.position.clone().setY(0.5), 0x7ee081, 10); } }
+  else if (a === 'claim') { r = game.claimQuest(b.dataset.q); if (r.ok) { sound.play('quest'); setTimeout(() => sound.play('coin'), 250); toast(`🏅 Görev ödülü: +${fmtN(r.reward)} altın`, 'legendary'); } }
+  else if (a === 'daily') { r = game.claimDaily(today(), yesterday()); if (r.ok) { sound.play('quest'); toast(`🎁 Günlük hediye: +${fmtN(r.reward)} altın`, 'legendary'); } nextPopup(); }
+  else if (a === 'popupClose') { sound.play('coin'); nextPopup(); return; }
+  else if (a === 'incubate') r = game.incubate(Number(b.dataset.egg));
+  else if (a === 'sell') { r = game.sellEgg(Number(b.dataset.egg)); if (r.ok) toast(`🪙 +${r.price} altın`); }
+  else if (a === 'expand') { r = game.expandIsland(); if (r.ok) closeModal(); }
+  else if (a === 'field') { doBuyField(); return; }
+  else if (a === 'inc') { doBuyIncubator(); return; }
+  else if (a === 'release') r = game.releaseWeakest();
+  else if (a === 'monument') { r = game.buyMonument(); if (r.ok) closeModal(); }
+  else if (a === 'reset') {
+    if (!confirm('Tüm ilerleme silinsin mi?')) return;
+    localStorage.removeItem(SAVE_KEY); location.reload(); return;
+  }
+  if (!r.ok) { toast('🪙 ' + r.reason); sound.play('error'); }
+  save(); lastModalHtml = ''; renderModal();
+});
+
+// ====================== 3D tıklama ======================
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+let downAt = null;
+canvas.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; });
+canvas.addEventListener('pointerup', e => {
+  if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6) return;
+  mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  ray.setFromCamera(mouse, camera);
+  const targets = [...fieldViews.map(v => v.group), ...incViews.map(v => v.group), ...[...creatureViews.values()].map(v => v.obj)];
+  if (starObj.visible) targets.unshift(starObj);
+  if (ghostField.visible) targets.push(ghostField);
+  if (ghostInc.visible) targets.push(ghostInc);
+  const hit = ray.intersectObjects(targets, true).find(h => h.object.userData.click || h.object.parent?.userData.click);
+  if (hit) (hit.object.userData.click || hit.object.parent.userData.click)();
+});
+
+// ====================== HUD ======================
+const $ = id => document.getElementById(id);
+function hint() {
+  const s = game.s;
+  const ready = s.fields.some((f, i) => game.isFieldReady(i));
+  const free = s.incubators.some(i => !i.egg);
+  if (s.star.active) return '🌠 Kayan yıldız! Hemen dokun ve yakala!';
+  if (game.claimableQuests()) return '📜 Bir görevin bitti! Ödülünü al!';
+  if (ready) return '🥚 Yumurta hazır! Tarlaya tıkla ve topla!';
+  if (s.eggs.length && free) return '🐣 Kuluçka makinesine tıkla, yumurtayı koy!';
+  if (!s.creatures.length) {
+    if (s.incubators.some(i => i.egg)) return '✨ Yumurta çatlamak üzere… bekle!';
+    if (s.fields.some(f => f.seed)) return '⏳ Bitki büyüyor… biraz bekle!';
+    return '👆 Tarlaya tıkla ve sihirli tohum ek!';
+  }
+  if (!s.stats.pets) return '💖 Bir yaratığa dokun ve onu sev!';
+  if (game.creatureCapFull()) return '🏝️ Ada doldu! Market\'ten adayı büyüt.';
+  if (s.gold >= game.expandCost()) return '🏝️ Adanı büyütebilirsin! Market\'e git.';
+  if (s.fields.some(f => !f.seed) && s.gold >= SEEDS.basic.cost) return '🌱 Boş tarlana tohum ek!';
+  if (game.canAddField() && s.gold >= game.fieldCost()) return '🌾 Yeni tarla alabilirsin!';
+  if (game.canBuyMonument() && s.gold >= game.monumentCost()) return "🗿 Altın anıt dikebilirsin! Market'e git.";
+  if (game.canBuyMonument()) return `🗿 Sıradaki altın anıt: ${fmtN(game.monumentCost())} altın`;
+  if (s.islandLevel === MAX_LEVEL && Object.keys(s.discovered).length === 9) return '👑 Tebrikler! Tüm yaratıkları buldun!';
+  return '🌟 Yaratıkların altın topluyor. Nadir tohumlarla efsaneviler bul!';
+}
+let lastHint = '', lastClaimable = 0, started = false;
+function updateHud() {
+  const s = game.s;
+  $('gold').textContent = fmtN(s.gold);
+  $('ips').textContent = `+${fmtN(Math.round(game.incomePerSec()))}/sn` + (s.monuments ? ` ×${game.incomeMultiplier().toFixed(1)}` : '');
+  $('lvl').textContent = s.islandLevel;
+  $('ccount').textContent = `${s.creatures.length}/${game.level.creatureCap}`;
+  $('eggBadge').textContent = s.eggs.length;
+  $('eggBadge').style.display = s.eggs.length ? '' : 'none';
+  $('bookCount').textContent = `${Object.keys(s.discovered).length}/9`;
+  const qc = game.claimableQuests();
+  $('questBadge').textContent = qc; $('questBadge').style.display = qc ? '' : 'none';
+  if (qc > lastClaimable && started) { toast('📜 Görev tamamlandı! Ödülünü al!', 'rare'); sound.play('quest'); }
+  lastClaimable = qc;
+  const h = hint(); if (h !== lastHint) { $('hint').textContent = h; lastHint = h; }
+}
+// para efekti: yaratıkların üstünde "+n"
+let coinTimer = 0;
+function coinPops(dt) {
+  coinTimer += dt;
+  if (coinTimer < 1) return;
+  coinTimer = 0;
+  const vs = [...creatureViews.entries()];
+  for (let k = 0; k < Math.min(3, vs.length); k++) {
+    const [id, v] = vs[Math.floor(Math.random() * vs.length)];
+    const c = game.s.creatures.find(x => x.id === id); if (!c) continue;
+    const p = v.obj.position.clone().setY(1.4).project(camera);
+    const el = document.createElement('div'); el.className = 'coin';
+    el.textContent = `+${Math.round(RARITY_INFO[c.rarity].income * game.incomeMultiplier() * SPEED)}🪙`;
+    el.style.left = ((p.x + 1) / 2 * innerWidth) + 'px'; el.style.top = ((1 - p.y) / 2 * innerHeight) + 'px';
+    labelsEl.appendChild(el); setTimeout(() => el.remove(), 1200);
+  }
+}
+
+// ====================== döngü ======================
+function resize() {
+  renderer.setSize(innerWidth, innerHeight, false);
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+const clock = new THREE.Clock();
+let modalTimer = 0;
+function frame() {
+  const dt = Math.min(clock.getDelta(), 0.25);
+  const t = clock.elapsedTime;
+  game.tick(dt * SPEED);
+  handleEvents();
+  updateWorld(dt, t);
+  syncCreatures(dt, t);
+  syncMonuments(dt, t);
+  updateParticles(dt);
+  coinPops(dt);
+  updateHud();
+  modalTimer += dt; if (modalTimer > 0.3) { modalTimer = 0; renderModal(); }
+  controls.update();
+  if (shake > 0) {
+    shake = Math.max(0, shake - dt);
+    const a = shake * 0.25;
+    camera.position.x += (Math.random() - .5) * a; camera.position.y += (Math.random() - .5) * a;
+  }
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+document.getElementById('loading').remove();
+window.__debug = { creatureViews, camera, starObj, petCreature, catchStar, sound }; // test için
+lastClaimable = game.claimableQuests();
+document.getElementById('playBtn').addEventListener('click', () => {
+  sound.unlock(); sound.play('expand');
+  const st = document.getElementById('start');
+  st.style.transition = 'opacity .5s, transform .5s'; st.style.opacity = '0'; st.style.transform = 'scale(1.1)';
+  setTimeout(() => st.remove(), 500);
+  started = true;
+  setTimeout(showWelcome, 600);
+});
+if (SPEED !== 1) toast(`⚡ Test modu: ${SPEED}× hız`);
+frame();
+
+</script>
+</body>
+</html>
